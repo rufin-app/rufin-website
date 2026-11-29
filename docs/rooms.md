@@ -20,8 +20,8 @@ under **Rooms**, **Join a room**.
 
 - **Controls:** everyone can play, pause, seek, skip, add, remove and reorder songs
 - **Host only:** clearing the queue, removing a listener and ending the room
-- **Your own copy:** each listener plays the song from whichever source they have it in. A song you don't have plays without you until the room moves on, and the room skips a song nobody can play
-- **Share songs:** a switch the host turns on. Members who have a song then play it for listeners who don't, while it plays. Nothing is saved
+- **Your own copy:** each listener plays the song from whichever source they have it in. Rufin finds it by the same item on a server you both use, the same MusicBrainz recording, the same audio, or the same title and artist at the same length
+- **Sitting out:** a song you don't have plays without you until the room moves on. The room shows who sits it out, and skips a song nobody can play
 - **Modes:** shuffle and repeat belong to the room, Auto DJ to the host. Volume, output and equalizer stay your own
 - **Dropped connection:** Rufin finds its way back into the room by itself for a minute
 - **Size:** up to 16 listeners
@@ -42,5 +42,6 @@ the invite names the relay.
 - **No identity:** a room gets a new identity every time, and its invite stops working when the room ends
 - **The invite link:** the room's details stand after the `#`, a part of the address that browsers never send, so rufin.app does not learn them
 - **What the others see:** the name you entered, and which of the room's songs you can play
-- **Network address:** your device connects to the host's, so the host's device learns your network address. In a room that shares songs, so does a member who plays a song for you
-- **Relays:** a relay sees which devices connect and from where, not what they say to each other. Music never passes through a public relay
+- **Network address:** your device connects to the host's, so the host's device learns your network address
+- **No music:** a room carries only its queue and where it is in a song, never audio
+- **Relays:** a relay sees which devices connect and from where, not what they say to each other
