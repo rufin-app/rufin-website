@@ -18,12 +18,18 @@
 			<article id="room-card" class="card card-featured">
 				<div id="room-mark" aria-hidden="true"><img src="/static/logo.svg" alt="" /></div>
 				<p id="room-eyebrow" hidden>You're invited to listen together</p>
-				<h1 id="room-title">No invite in this link</h1>
+				<h1 id="room-title">Join a room</h1>
 				<div id="room-invite" hidden>
 					<a id="room-open" class="button button-primary" href="/download">Open in Rufin</a>
 					<p class="note">Rufin should open by itself. If it doesn't, press the button.</p>
 				</div>
-				<p id="room-none" class="note">Ask the room's host for a new one.</p>
+				<p id="room-none" class="note" hidden>Ask the room's host for a new one.</p>
+				<noscript>
+					<p class="note">
+						Opening an invite here needs JavaScript. You can also copy this page's address and
+						paste it in Rufin under Rooms, Join a room.
+					</p>
+				</noscript>
 				<div id="room-more">
 					<a href="/download">Get Rufin</a>
 					<button id="room-copy" type="button" title="Paste it in Rufin under Rooms, Join a room" hidden>
@@ -35,11 +41,13 @@
 		<script>
 			// The invite as the app takes it. Only what an invite is made of gets through.
 			const invite = location.hash.slice(1);
-			if (/^[A-Za-z0-9_-]{16,4096}$/.test(invite)) {
+			if (!/^[A-Za-z0-9_-]{16,4096}$/.test(invite)) {
+				document.getElementById("room-title").textContent = "No invite in this link";
+				document.getElementById("room-none").hidden = false;
+			} else {
 				const app = "rufin://room/" + invite;
 				const shown = (id) => (document.getElementById(id).hidden = false);
 				document.getElementById("room-open").href = app;
-				document.getElementById("room-none").hidden = true;
 				["room-eyebrow", "room-invite", "room-copy"].forEach(shown);
 				let room = "";
 				try {
