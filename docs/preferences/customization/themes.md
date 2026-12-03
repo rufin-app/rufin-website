@@ -6,6 +6,15 @@ If you wish to have a theme just for rufin, go to `Preferences -> Theme` and cli
 
 On Linux this directory is at `~/.config/rufin`.
 
+## Raised panes
+Each theme's tile has a sliders button next to its accent color. It picks which panes stand out from the frame around them (the top bar, the bottom bar and the gaps between panes):
+
+- **All**: the sidebars and the content. This is the default.
+- **Content only**: the content alone; the sidebars share the frame's color.
+- **None**: every pane shares the frame's color.
+
+The choice belongs to that theme and doesn't switch to it. System's button sets it for Light and for Dark, which System follows.
+
 ## Making custom themes
 To create a custom theme, first create a file in themes folder in `json` format.
 
@@ -55,5 +64,18 @@ Then, you can add the default dark theme json into it and play with the values.
   }
 }
 ```
+
+A theme can also set the shell's own surfaces: `shell-frame-bg-color` for the frame (the top bar, the bottom bar and the gaps between panes) and `shell-panes-bg-color` for the panes. Without them, light themes put white panes on a grey frame, and dark themes put the sidebar color's panes on the view color.
+```json
+{
+  "name": "My theme",
+  "mode": "light",
+  "colors": {
+    "shell-frame-bg-color": "#ececee",
+    "shell-panes-bg-color": "#ffffff"
+  }
+}
+```
+Which panes are raised is up to the Raised panes button above, not the theme.
 
 Note that if your theme looks nice, a PR can be made to later add it into the main Rufin themes.
