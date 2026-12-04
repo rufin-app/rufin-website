@@ -19,9 +19,9 @@ video that belongs to one track.
 | OpenSubsonic | Not listed | By hand, with another source's video |
 
 - **Local, WebDAV, Samba:** nothing to set up. Put videos in a folder Rufin scans; to pair one, name it after its track as described under [Pairing a track with a video](#pairing-a-track-with-a-video)
-- **Jellyfin and Emby:** the server lists music videos from a library of the **Music Videos** type, separate from the Music library. Nothing is needed in Rufin beyond the server you already added: it reads the Music and the Music Videos libraries the account can see, and a library added later shows up with the next sync. The server does not link a music video to a track, so pair them by hand
-- **Plex:** Plex keeps a music video as an extra of its track, not as an item of its own. It shows as the track's extra when the file sits beside the track and is named after it with a suffix such as `-video`, with local media assets on for the library; Plex's guide on local music videos has the details. Rufin plays the extra Plex lists first for the track, and finds a new one with the next sync
-- **OpenSubsonic:** these servers list no videos. A track from one can still pair by hand with a video from another source
+- **Jellyfin and Emby:** the server lists music videos from a library of the **Music Videos** type, separate from the Music library. You need to set this library outside of the folder your Music is, because Jellyfin will have your root folder labelled as a music library, which makes videos not show up there. Nothing is needed in Rufin beyond the server you already added: it reads the Music and the Music Videos libraries the account can see, and a library added later shows up with the next sync. 
+- **Plex:** Plex keeps a music video as an extra of its track, not as an item of its own. It shows as the track's extra when the file sits beside the track and is named after it with a suffix such as `-video`, with local media assets on for the library; [Plex's guide](https://support.plex.tv/articles/205568377-adding-local-artist-and-music-videos/) has the details. Rufin plays the extra Plex lists first for the track, and finds a new one with the next sync
+- **OpenSubsonic:** these servers list no videos. A track from one can still pair by hand with a video from another source.
 
 A pair made by hand can cross sources: a track in one with a video in another.
 
@@ -60,9 +60,6 @@ off. In fullscreen, double
 tap a side to seek ten seconds, and drag up or down on the left for brightness and on the
 right for volume.
 
-The browser client shows no picture. It has the cover, the Video button, the marks and
-pairing.
-
 ## Subtitles, audio tracks and chapters
 
 Fullscreen has a **Subtitles and audio** menu:
@@ -94,7 +91,6 @@ with a space, a dash or a bracket.
 | `01 - Song.flac` | `01 - Song-live.mp4` | No |
 | `01 - Song.flac` | `01 - Songs.mp4` | No |
 
-- **Not paired:** videos ending in `-live`, `-concert`, `-interview` or `-behindthescenes` belong to the artist and stay tracks of their own
 - **More than one match:** the video named exactly as the track wins, then any other, then one ending in `-lyrics`
 - **In lists:** a video paired this way is not listed by itself. It plays through its track
 
@@ -126,8 +122,4 @@ Under **Preferences**, **Playback**, **Video**:
 Seek bar previews are kept under **Preferences**, **Storage**, **Video previews**, where
 they can be cleared.
 
-## Good to know
-
-- **Servers send the file itself:** a video streams in its original quality, whatever the stream quality setting says, because a server's encoding of it is sound only
-- **Switching has a short gap:** turning the picture on or off, or picking another subtitle or audio track, restarts the video where it is
 - **Between tracks:** a video starts and ends with a short gap, also with gapless playback on. Crossfade fades the sound and changes the picture as the fade starts
