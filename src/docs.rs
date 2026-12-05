@@ -16,7 +16,7 @@ use std::{
     path::{Component, Path, PathBuf},
 };
 
-use pulldown_cmark::{Options, Parser, html};
+use pulldown_cmark::{CowStr, Event, Options, Parser, Tag, TagEnd, html};
 
 pub const DIR: &str = "docs";
 const ROOT: &str = "/docs";
@@ -187,9 +187,42 @@ fn markdown(text: &str) -> String {
         | Options::ENABLE_TASKLISTS
         | Options::ENABLE_FOOTNOTES
         | Options::ENABLE_HEADING_ATTRIBUTES;
+    let mut events = Parser::new_ext(text, options).collect::<Vec<_>>();
+    // Every heading gets an id from its words, so a page can link to its sections.
+    for start in 0..events.len() {
+        let Event::Start(Tag::Heading { id: None, .. }) = &events[start] else {
+            continue;
+        };
+        let words = events[start + 1..]
+            .iter()
+            .take_while(|event| !matches!(event, Event::End(TagEnd::Heading(_))))
+            .filter_map(|event| match event {
+                Event::Text(text) | Event::Code(text) => Some(text.as_ref()),
+                _ => None,
+            })
+            .collect::<String>();
+        if let Event::Start(Tag::Heading { id, .. }) = &mut events[start] {
+            *id = Some(CowStr::from(slug(&words)));
+        }
+    }
     let mut out = String::new();
-    html::push_html(&mut out, Parser::new_ext(text, options));
+    html::push_html(&mut out, events.into_iter());
     out
+}
+
+/// A heading's words as a link target: lower case, spaces as dashes, other punctuation left out.
+fn slug(words: &str) -> String {
+    words
+        .to_lowercase()
+        .split_whitespace()
+        .map(|word| {
+            word.chars()
+                .filter(|c| c.is_alphanumeric() || *c == '-')
+                .collect::<String>()
+        })
+        .filter(|word| !word.is_empty())
+        .collect::<Vec<_>>()
+        .join("-")
 }
 
 fn listing(folder: &Folder) -> String {

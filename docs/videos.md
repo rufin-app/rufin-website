@@ -66,8 +66,34 @@ Fullscreen has a **Subtitles and audio** menu:
 
 - **Off:** nothing on the picture
 - **Lyrics:** the track's synced lyrics, one line at a time. With word-timed lyrics and karaoke on, each word fills in as it is sung
-- **A subtitle track:** one of the file's own, or a subtitle file beside the video with the same name (`.srt`, `.ass`, `.ssa`, `.vtt`, optionally with a language before the extension, as in `Song.en.srt`)
+- **A video's subtitles:** each of its subtitles, by its file or track name, shown as the lyrics line
+- **A subtitle track the player draws:** a track of the file Rufin leaves to the player, as described below
 - **Audio:** the file's audio tracks, when it has more than one
+
+### Subtitles as lyrics
+
+A video's text subtitles show the way lyrics do: on the picture one line at a time, and
+whole in the lyrics pane. With **Romaji** or **Translations** on in the lyrics settings,
+each line's romanization and translation sit under it, and karaoke timing in an ASS file
+fills in each syllable as it is sung. See [Readings and translations](/docs/lyrics#readings-and-translations).
+A line leaves the picture when it ends.
+
+Rufin reads them when it scans the library:
+
+- **Files beside the video:** `.srt`, `.vtt`, `.ass` and `.ssa` files named after the video, optionally with a language before the extension, as in `Song.srt` or `Song.en.srt`, in any library folder, WebDAV or Samba
+- **Tracks inside the video:** the SubRip and ASS tracks of an MKV file in a local library folder
+- **From the server:** the text subtitles Jellyfin and Emby keep for a video, and Plex's subtitle files beside a video
+
+### Subtitles the player draws
+
+Some subtitles keep their own look, and the player draws them into the picture:
+
+- **Picture subtitles:** Blu-ray, DVD and DVB subtitle tracks
+- **Typeset ASS tracks:** an ASS track inside a video that places, turns or draws its text, as sign translations do
+- **Tracks inside a video elsewhere:** a video's own subtitle tracks on WebDAV, Samba or an Android folder, which Rufin cannot read while it scans
+
+An ASS file beside a video that places its text shows as plain lines at the foot of the
+picture, as the player only draws typeset ASS from inside a video.
 
 The lyrics line also shows on the picture in Now Playing while the lyrics pane is
 closed, and in the sidebar when lyrics and visualizer are combined.
@@ -117,7 +143,7 @@ Under **Preferences**, **Playback**, **Video**:
 - **Show video:** off plays videos as audio and hides the marks, the Video button and the pairing entries
 - **Show in right sidebar:** the picture replaces the visualizer there. The bottom bar's playback settings have the same switch
 - **Lyrics on the picture:** the lyrics line described above
-- **Preferred subtitle language:** a video starts with its subtitle track in this language, written as the file names it (`en`, `eng`, `ja`)
+- **Preferred subtitle language:** a video starts with its subtitles in this language (`en`, `eng`, `ja`). Where it has subtitles shown as lyrics, a track of the file in that language is picked only when the player draws it
 
 Seek bar previews are kept under **Preferences**, **Storage**, **Video previews**, where
 they can be cleared.
