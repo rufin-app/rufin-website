@@ -62,11 +62,14 @@ invite has reached people it shouldn't have.
 
 ### Keep the link
 
-**Keep room link persistent** keeps the same invite working. Rufin opens the room again
-at the same link whenever it starts, so the link can be shared once and stays good. It
-keeps working after you hand the room to someone else, and removed listeners stay
-removed. Turn it off, or make a new invite link, to retire the link. It needs a relay, so
-it isn't available for rooms on your network only.
+**Keep room link persistent** keeps the same invite working: **Create a room** opens the
+room at that link again, so the link can be shared once and stays good. Removed listeners
+stay removed. If you handed the room to someone who still hosts it, creating the room
+joins theirs instead. Turn it off, or make a new invite link, to retire the link. It
+needs a relay, so it isn't available for rooms on your network only.
+
+**Open room when Rufin starts** opens the kept room by itself each time Rufin starts, so
+the link works whenever Rufin is open.
 
 ## Avatars
 
