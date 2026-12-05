@@ -73,7 +73,7 @@ Fullscreen has a **Subtitles and audio** menu:
 ### Subtitles as lyrics
 
 A video's text subtitles show the way lyrics do: on the picture one line at a time, and
-whole in the lyrics pane. With **Romaji** or **Translations** on in the lyrics settings,
+whole in the lyrics pane. With **Romanization** or **Translations** on in the lyrics settings,
 each line's romanization and translation sit under it, and karaoke timing in an ASS file
 fills in each syllable as it is sung. See [Readings and translations](/docs/lyrics#readings-and-translations).
 A line leaves the picture when it ends.

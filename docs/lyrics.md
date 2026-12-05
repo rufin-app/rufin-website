@@ -48,7 +48,7 @@ TTML lyrics time each word, and show which singer sings each line:
 In the lyrics pane's **Settings**, under **Language and readings**:
 
 - **Furigana:** the readings of Japanese kanji, over the words
-- **Romaji:** the romanization of each line, under it:
+- **Romanization:** the romanization of each line, under it:
   - **Japanese:** word by word, from a dictionary Rufin downloads the first time
   - **Korean:** by the Revised Romanization, with the sound changes between syllables
     (합니다 is *hamnida*, 신라 is *silla*)
@@ -60,17 +60,42 @@ In the lyrics pane's **Settings**, under **Language and readings**:
   **Translation language**. A video's subtitles in that language are a translation for its
   subtitles in another
 
-## Timing
+## The offset
 
-The **Lyrics offset (ms)** button in the lyrics pane opens the sync mode:
+The **Lyrics offset (ms)** button in the lyrics pane moves timed lyrics earlier or later
+in one go:
 
-- **Drag the ruler** to move every line earlier or later, or **pick a line as it starts**
-  to set the offset from it
-- **Lyrics without times:** pick each line as it starts, and it is timed where playback is.
-  On desktop and in the browser, `Enter` times the next line. **Cancel** puts the lyrics
-  back as they were
-- **Save Lyrics** keeps the offset or the new times, and **Reset** sets the offset back to
-  zero
+- **Drag the ruler**, or **pick a line as it starts** to set the offset from it
+- **Save Lyrics** keeps the offset, and **Reset** sets it back to zero
+
+## Timing lines and words
+
+**Edit lyrics** in the lyrics pane opens on **Timing**, beside **Text**, with **Cancel** and
+**Save** either side of them. **Timing** times the lyrics while the song plays, and a tip under
+its lines says what to do next:
+
+- **Time line**, or `Enter`, gives the line marked **Next** the time playback is at, and
+  **Next** moves on to the first line still without a time. A line's time opens to type one,
+  and **Clear the time** takes it away
+- **Words:** picking a line shows its tools. With **Words** on, the button becomes **Time
+  word**, and each press gives the line's next word its start; a word ends where the next
+  one starts, so a karaoke line takes one pass of presses
+- **The waveform** above the lines scrolls under a fixed playhead. Each timed line is a
+  marker: drag it to move its line, its words with it, or drag elsewhere to seek. The
+  buttons in its corner zoom in and out
+- **The dock** jumps back and forward 2 seconds, plays and pauses, and sets the **Playback
+  speed** to 0.5×, 0.75× or 1× to time a fast song more slowly, its pitch kept. **Undo** and
+  **Redo** cover every change
+- **Keys** on desktop and in the browser: `Enter` times, `Space` plays or pauses, `Ctrl+Z`
+  undoes, and `Ctrl+Shift+Z` or `Ctrl+Y` redoes
+
+**Text** is the lyrics as LRC text, its times dimmed beside the words, for typing, pasting or
+fixing lines. The ruler under it moves every time earlier or later, as the lyrics pane's offset
+does.
+
+Changes show in the lyrics as they are made. **Save** keeps them the way the storage
+settings say; **Cancel** puts the lyrics back as they were. Lines left without a time stay
+plain lines, and both views count them.
 
 ## Saving
 
@@ -80,4 +105,4 @@ Under **Storage** in the lyrics pane's **Settings**:
 - **Lyrics storage:** **Save in folder**, as an `.lrc` file beside the track, or **Embed in
   track**, in its tags
 
-**Edit lyrics** in the lyrics pane changes a track's lyrics and saves them the same way.
+Edit lyrics saves a track's lyrics the same way.
