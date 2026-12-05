@@ -64,8 +64,7 @@ Rufin leaves AirPlay to macOS. On a Mac:
    Settings**, **Sound**, **Output**.
 
 Rufin then plays to it as to any speaker of the Mac, with crossfade, the equalizer and the
-rest. A speaker picked while Rufin plays gets the sound once playback stops and starts
-again.
+rest. Picking another speaker while Rufin plays moves the music there.
 
 ## Android's media controls
 
