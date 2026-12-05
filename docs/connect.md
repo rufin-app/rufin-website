@@ -77,7 +77,8 @@ Changes travel as soon as the devices reach each other, through any device that 
   continued from where it last told the others
 - **Casting:** paired devices are listed under **Casting** in the output button, marked
   **Rufin Connect**. Casting plays this device's queue on that device, and this device's
-  controls follow and drive it. Leaving it continues that device's queue here
+  controls follow and drive it. Leaving it continues that device's queue here. See
+  [Casting](/docs/casting) for speakers and TVs
 - **Play and pause:** the buttons next to a device under **Connected devices** play and pause
   it
 
