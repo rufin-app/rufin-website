@@ -42,8 +42,9 @@ remove and reorder songs as the host does.
 
 **Chat** sits next to **Queue**. Besides what people say, it shows what happens in the
 room: who joins, leaves or becomes host, what changes in the queue, and songs skipped by
-vote. Links open in the browser, and a message of only a few emoji shows large. Chat is
-not saved; it lasts as long as the room.
+vote. Links open in the browser, and a message of only a few emoji shows large. Messages
+travel encrypted, like everything else in the room, and pass through the host's device on
+their way to the others. Chat is not saved; it lasts as long as the room.
 
 ## Running a room
 
