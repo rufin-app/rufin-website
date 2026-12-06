@@ -8,7 +8,9 @@ Lyrics with times follow the song line by line, and with word times, word by wor
 1. **Beside the track:** an `.lrc` or `.ttml` file named after the track's file or its
    title, in the same folder (`01 - Song.lrc`, `Song.ttml`). When both kinds are there, the
    `.lrc` wins
-2. **In the track's tags:** lyrics embedded in the file
+2. **In the track's tags:** `LYRICS`, `UNSYNCEDLYRICS`, `SYNCEDLYRICS` or `UNSYNCED LYRICS`,
+   ID3v2 `USLT` and `SYLT` frames, or MP4 `©lyr`. Timed lyrics win over plain ones in another
+   tag. `SYLT` is read when it is timed in milliseconds
 3. **From the server:** the lyrics Jellyfin, Emby, Plex and OpenSubsonic servers keep for a
    track, with singers and translations where the server has them
 4. **Online:** with **External lyrics lookup** on, under **Preferences**, **Integrations**,
@@ -103,6 +105,7 @@ Under **Storage** in the lyrics pane's **Settings**:
 
 - **Save lyrics automatically:** lyrics found online are saved with the track
 - **Lyrics storage:** **Save in folder**, as an `.lrc` file beside the track, or **Embed in
-  track**, in its tags
+  track**, in its tags: `LYRICS` in Vorbis comments and APEv2, `USLT` in ID3v2. Embedding
+  replaces the track's other lyrics tags
 
 Edit lyrics saves a track's lyrics the same way.
