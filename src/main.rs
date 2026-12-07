@@ -6,7 +6,7 @@ use std::{fs, io, path::Path};
 use axum::{
     Router,
     extract::Request,
-    http::StatusCode,
+    http::{StatusCode, header},
     response::{Html, IntoResponse, Response},
     routing::get,
 };
@@ -107,6 +107,9 @@ fn build(out_dir: &Path) -> io::Result<()> {
         println!("Rendered {route} -> {}", file.display());
     }
     docs::copy_assets(&out_dir.join(docs::DIR))?;
+    let index = out_dir.join(docs::SEARCH_INDEX.trim_start_matches('/'));
+    fs::write(&index, docs::search_index()?)?;
+    println!("Indexed the docs -> {}", index.display());
     Ok(())
 }
 
@@ -140,6 +143,17 @@ async fn docs_page(req: Request) -> Response {
     }
 }
 
+/// The search index the docs sidebar looks through
+async fn docs_search() -> Response {
+    match docs::search_index() {
+        Ok(json) => ([(header::CONTENT_TYPE, "application/json")], json).into_response(),
+        Err(e) => {
+            eprintln!("failed to index the docs: {e}");
+            StatusCode::INTERNAL_SERVER_ERROR.into_response()
+        }
+    }
+}
+
 async fn serve() {
     // Override with e.g. `HOST=127.0.0.1 PORT=3000 cargo run`
     let host = std::env::var("HOST").unwrap_or_else(|_| "0.0.0.0".into());
@@ -153,6 +167,7 @@ async fn serve() {
     let app = app
         .route("/docs", get(docs_page))
         .route("/docs/", get(docs_page))
+        .route(docs::SEARCH_INDEX, get(docs_search))
         .route("/docs/{*path}", get(docs_page))
         .route_service("/favicon.ico", ServeFile::new("site/favicon.ico"))
         .nest_service("/static", ServeDir::new("static"));

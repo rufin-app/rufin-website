@@ -20,9 +20,11 @@ use std::{
     path::{Component, Path, PathBuf},
 };
 
-use pulldown_cmark::{CowStr, Event, Options, Parser, Tag, TagEnd, html};
+use pulldown_cmark::{CowStr, Event, HeadingLevel, Options, Parser, Tag, TagEnd, html};
 
 pub const DIR: &str = "docs";
+/// Where the docs search finds every section's text, as JSON
+pub const SEARCH_INDEX: &str = "/docs/search.json";
 const ROOT: &str = "/docs";
 const ABOUT: &str = "about";
 
@@ -220,14 +222,15 @@ fn sidebar(folder: &Folder, current: &str) -> String {
     out
 }
 
-fn markdown(text: &str) -> String {
+/// The markdown's events, with every heading given an id from its words, so a page can link to
+/// its sections and the search can point at them.
+fn parse(text: &str) -> Vec<Event<'_>> {
     let options = Options::ENABLE_TABLES
         | Options::ENABLE_STRIKETHROUGH
         | Options::ENABLE_TASKLISTS
         | Options::ENABLE_FOOTNOTES
         | Options::ENABLE_HEADING_ATTRIBUTES;
     let mut events = Parser::new_ext(text, options).collect::<Vec<_>>();
-    // Every heading gets an id from its words, so a page can link to its sections.
     for start in 0..events.len() {
         let Event::Start(Tag::Heading { id: None, .. }) = &events[start] else {
             continue;
@@ -244,8 +247,12 @@ fn markdown(text: &str) -> String {
             *id = Some(CowStr::from(slug(&words)));
         }
     }
+    events
+}
+
+fn markdown(text: &str) -> String {
     let mut out = String::new();
-    html::push_html(&mut out, events.into_iter());
+    html::push_html(&mut out, parse(text).into_iter());
     out
 }
 
@@ -291,6 +298,7 @@ fn render_in(root: &Folder, route: &str) -> io::Result<Option<String>> {
     let html = crate::page(include_str!("../templates/docs.html"))
         .replace("{{ title }}", &escape(title))
         .replace("{{ sidebar }}", &sidebar(root, route))
+        .replace("{{ search_index }}", SEARCH_INDEX)
         .replace("{{ content }}", &body);
     Ok(Some(html))
 }
@@ -370,4 +378,134 @@ pub fn copy_assets(out_dir: &Path) -> io::Result<()> {
     } else {
         Ok(())
     }
+}
+
+/// A part of a page for the search: the text before its first `##` heading, or one heading
+/// down to the next
+struct Section {
+    /// The heading's id, `None` for the text before the first heading
+    anchor: Option<String>,
+    heading: Option<String>,
+    text: String,
+}
+
+fn sections(markdown: &str) -> Vec<Section> {
+    let mut out = vec![Section {
+        anchor: None,
+        heading: None,
+        text: String::new(),
+    }];
+    // The `#` title is the page's own name, which every entry carries already
+    let mut in_title = false;
+    let mut in_heading = false;
+    for event in parse(markdown) {
+        let section = out.last_mut().unwrap();
+        match event {
+            Event::Start(Tag::Heading {
+                level: HeadingLevel::H1,
+                ..
+            }) => in_title = true,
+            Event::Start(Tag::Heading { id, .. }) => {
+                in_heading = true;
+                out.push(Section {
+                    anchor: id.map(|id| id.to_string()),
+                    heading: Some(String::new()),
+                    text: String::new(),
+                });
+            }
+            Event::End(TagEnd::Heading(_)) => {
+                in_title = false;
+                in_heading = false;
+            }
+            Event::Text(text) | Event::Code(text) if !in_title => {
+                match (&mut section.heading, in_heading) {
+                    (Some(heading), true) => heading.push_str(&text),
+                    _ => section.text.push_str(&text),
+                }
+            }
+            // Blocks end with a space, so words from neighbouring lines and cells stay apart
+            Event::SoftBreak
+            | Event::HardBreak
+            | Event::End(
+                TagEnd::Paragraph
+                | TagEnd::Item
+                | TagEnd::TableCell
+                | TagEnd::CodeBlock
+                | TagEnd::BlockQuote(_),
+            ) => section.text.push(' '),
+            _ => {}
+        }
+    }
+    let tidy = |text: &str| text.split_whitespace().collect::<Vec<_>>().join(" ");
+    for section in &mut out {
+        section.text = tidy(&section.text);
+        section.heading = section.heading.as_deref().map(tidy);
+    }
+    out
+}
+
+/// A string as a JSON string literal
+fn json(text: &str) -> String {
+    let mut out = String::from('"');
+    for c in text.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            c if c < ' ' => out.push_str(&format!("\\u{:04x}", c as u32)),
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+    out
+}
+
+/// One search entry per section of a page. `trail` names the folders above it, without the root.
+fn index_page(route: &str, trail: &[&str], title: &str, text: &str, out: &mut Vec<String>) {
+    let trail = trail.join(" › ");
+    for section in sections(text) {
+        let url = match &section.anchor {
+            Some(anchor) => format!("{route}#{anchor}"),
+            None => route.to_owned(),
+        };
+        let heading = section.heading.as_deref().map_or("null".into(), json);
+        out.push(format!(
+            r#"{{"url":{},"trail":{},"page":{},"section":{heading},"text":{}}}"#,
+            json(&url),
+            json(&trail),
+            json(title),
+            json(&section.text),
+        ));
+    }
+}
+
+fn index_folder(folder: &Folder, trail: &[&str], out: &mut Vec<String>) -> io::Result<()> {
+    let text = match &folder.about {
+        Some(about) => fs::read_to_string(about)?,
+        None => String::new(),
+    };
+    index_page(&folder.route, trail, &folder.title, &text, out);
+    let mut inner = trail.to_vec();
+    if folder.route != ROOT {
+        inner.push(&folder.title);
+    }
+    for child in &folder.children {
+        match child {
+            Node::Page(page) => index_page(
+                &page.route,
+                &inner,
+                &page.title,
+                &fs::read_to_string(&page.path)?,
+                out,
+            ),
+            Node::Folder(sub) => index_folder(sub, &inner, out)?,
+        }
+    }
+    Ok(())
+}
+
+/// Every section of every docs page as a JSON array, for the search in the sidebar
+pub fn search_index() -> io::Result<String> {
+    let mut entries = Vec::new();
+    index_folder(&scan_root()?, &[], &mut entries)?;
+    Ok(format!("[{}]", entries.join(",")))
 }
