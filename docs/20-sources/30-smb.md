@@ -1,7 +1,7 @@
 # SMB
 
 An SMB source reads music from a Windows or Samba share. Rufin reads the files' tags itself
-and plays the original files, so **Stream quality** doesn't apply. Favorites, ratings and play
+and plays the original files. Favorites, ratings and play
 counts stay in Rufin; tag and lyrics edits are written to the files on the share.
 
 ## When changes show up

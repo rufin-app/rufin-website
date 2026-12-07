@@ -6,8 +6,7 @@ Plex can't take edited lyrics, so Rufin writes them to the file through
 [Local File Access](/docs/sources#local-file-access).
 
 With Plex Home, each source belongs to one profile. Rufin finds the server's address itself;
-**Server Address Override** makes it use only the one you enter. The web UI can't add a Plex
-server.
+**Server Address Override** makes it use only the one you enter.
 
 ## Server features
 

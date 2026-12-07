@@ -12,8 +12,7 @@ that plays in its place, while the track keeps its tags, lyrics, plays and ratin
   becomes its paired video.
 - **Navidrome and OpenSubsonic:** no videos.
 
-The web UI shows no picture, since the video plays on the device running Rufin. A video starts
-and ends with a short gap, even with gapless playback.
+A video starts and ends with a short gap, even with gapless playback.
 
 ## Pairing
 

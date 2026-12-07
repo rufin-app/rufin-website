@@ -1,8 +1,5 @@
 # Downloads
 
-Download settings are under **Preferences → Downloads**, one source at a time. On Android,
-they're behind the settings button on the **Downloads** page.
-
 A track that leaves a rule loses its download unless another rule or a manual download wants
 it. A new **Format** downloads a rule's tracks again; tracks you downloaded by hand keep their
 copy.

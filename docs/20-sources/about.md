@@ -26,9 +26,8 @@ source, favorites and ratings included.
 ## Keeping up with changes
 
 Rufin keeps the selected source up to date; another source catches up when you select it.
-**Resync Library**, in the main menu or with F5, reads the selected source again now; on
-Android, pull down in the library. It doesn't make a server scan its files. How soon changes
-show up on their own depends on the source: see each source's page.
+**Resync Library**, in the main menu or with F5, reads the selected source again now. It
+doesn't make a server scan its files.
 
 ## Files Rufin reads
 

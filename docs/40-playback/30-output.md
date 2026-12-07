@@ -10,8 +10,7 @@ The system's mixer applies, and on Android it resamples; for untouched samples, 
 [Bit-perfect playback](/docs/playback/bit-perfect). The default **Perceptual** volume scale
 gives finer control at the low end.
 
-When the output is unplugged, playback pauses until it's back. The web UI plays on the
-device running Rufin and can't cast.
+When the output is unplugged, playback pauses until it's back.
 
 ### AirPlay on a Mac
 
@@ -33,7 +32,7 @@ Rufin casts to Google Cast and UPnP (DLNA) devices, to Plex apps once you've add
 server, and to your [Rufin Connect](/docs/devices/connect) devices. A queue cast to Plex can
 only hold songs from one Plex server and profile.
 
-Local, WebDAV and Samba songs play from this device, so it has to stay on. Server songs go
+Local, WebDAV and SMB songs play from this device, so it has to stay on. Server songs go
 from your server to the speaker, unless **Proxy casting through Rufin**, under **Preferences →
 Privacy & Security**, is on: then the speaker never sees the server's address or login.
 **Casting network**, in the same place, picks the network to cast on, such as Wi-Fi rather

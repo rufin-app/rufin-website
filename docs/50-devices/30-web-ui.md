@@ -1,7 +1,7 @@
 # Web UI & headless
 
 The web UI runs Rufin from a browser on another device. Music keeps playing on the device
-running Rufin: the browser is a remote, not a player. It covers most preferences.
+running Rufin: the browser is a remote, not a player.
 
 Turn it on under **Preferences → Controller**. It listens on port 1717 by default, or the
 next free one, and only for this device until you turn on **Allow remote connections**. A

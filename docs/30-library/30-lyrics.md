@@ -1,8 +1,5 @@
 # Lyrics
 
-The lyrics display settings are behind the lyrics pane's **Settings** button. On Android, they
-are on the **Lyrics** tab of Now Playing's settings.
-
 ## Where lyrics come from
 
 Rufin takes the first of these that has lyrics:
@@ -49,7 +46,7 @@ storage** saves an `.lrc` file beside the track by default, or embeds the lyrics
 `LYRICS` in Vorbis comments and APEv2, `USLT` in ID3v2, replacing the file's other lyrics
 tags. WAV and AIFF can't hold them. Jellyfin keeps lyrics on the server. Emby, Plex and Subsonic
 tracks save to their file through [Local File Access](/docs/sources#local-file-access). To add
-lyrics a track has none of, or to search from the web UI, use the **Lyrics** page of **Edit
+lyrics a track has none of, use the **Lyrics** page of **Edit
 metadata**.
 
 **Save lyrics automatically**, off by default, saves lyrics found online. **Preferences →

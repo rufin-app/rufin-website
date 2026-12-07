@@ -3,7 +3,6 @@
 All your music folders form one source, **Local**. Rufin reads the files' tags itself, keeps
 favorites, ratings and play counts, and writes tag, lyrics and playlist edits back to the
 files. The [files Rufin reads](/docs/sources#files-rufin-reads) are the same for WebDAV and SMB.
-In the web UI, folders are paths on the computer running Rufin.
 
 ## When changes show up
 

@@ -1,7 +1,5 @@
 # Listening activity
 
-In the web UI, these settings belong to the device running Rufin.
-
 ## History
 
 A play counts as a listen once you've heard half of the track, at most 4 minutes and at least
@@ -10,7 +8,7 @@ of unknown length counts after 4 minutes. Time you seek past doesn't count. Inte
 isn't recorded. Skipping a track before it counts, with more than 5 seconds left, records a
 skip.
 
-**History** keeps your last 100 listens. On local folders, WebDAV and Samba, play counts are
+**History** keeps your last 100 listens. On local folders, WebDAV and SMB, play counts are
 Rufin's own; servers show their own count. The listening overview opens by itself around the
 end of each month and year; change that under **Preferences → Advanced → Listening overview**.
 

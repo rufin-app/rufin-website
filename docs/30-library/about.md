@@ -24,7 +24,7 @@ tracks with a paired video. Unrated items never match a **Rating** filter.
 
 ## How files are grouped
 
-Rufin reads the tags of Local, WebDAV and Samba files itself. Servers keep their own grouping.
+Rufin reads the tags of Local, WebDAV and SMB files itself. Servers keep their own grouping.
 
 - **Several artists:** `ARTISTS` and `ALBUMARTISTS` win over `ARTIST` and `ALBUMARTIST`.
   Values split at `;` and at ` / ` with spaces around it, so AC/DC stays one name.
@@ -49,13 +49,10 @@ Rufin reads the tags of Local, WebDAV and Samba files itself. Servers keep their
 
 ## Favorites and ratings
 
-Jellyfin, Emby and OpenSubsonic servers store favorites; Rufin keeps the rest.
+[What Rufin keeps](/docs/sources#what-rufin-keeps) shows where each source's favorites and
+ratings live. **Enable partial star ratings**, under **Preferences → Advanced → Ratings**, gives
+Local and OpenSubsonic sources half stars; OpenSubsonic gets the rating rounded up.
 
-Jellyfin and Plex store ratings, half stars included. OpenSubsonic stores whole stars, and
-Local sources keep whole stars too. With **Enable partial star ratings**, under
-**Preferences → Advanced → Ratings**, both keep half stars, and OpenSubsonic gets the rating
-rounded up. Rufin keeps Emby, WebDAV and Samba ratings itself.
-
-**Write ratings to files**, in the same place, for Local, WebDAV and Samba, writes track ratings as
-`FMPS_RATING` in every tag format and also as `POPM` in ID3v2. Scans read those and the
+**Write ratings to files**, in the same place, writes Local, WebDAV and SMB ratings into the
+files' [tags](/docs/library/metadata#file-formats). Scans read those and the
 `RATING` tags other players write, as stars out of five, points out of ten or a percentage.

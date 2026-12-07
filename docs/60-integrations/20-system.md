@@ -7,8 +7,7 @@ also change the volume and show the current lyrics. While music plays, Rufin kee
 awake.
 
 **Keep Rufin running after closing the window** also turns on the tray icon. On Linux, the
-tray needs a desktop that shows StatusNotifierItem icons. On macOS, closing the window keeps
-Rufin running; quit with ⌘Q.
+tray needs a desktop that shows StatusNotifierItem icons.
 
 On Android, **Keep running in the background**, under **Settings → General**, keeps
 [Rufin Connect](/docs/devices/connect) reachable while Rufin is closed. Without

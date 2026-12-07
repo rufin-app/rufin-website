@@ -53,5 +53,4 @@ curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/jso
 `GET /api/playback/events` follows playback as server-sent events, and `GET /api/events`
 follows playback, library changes and lyrics together.
 
-Repeated wrong tokens lock an address out for a while. Rufin serves plain HTTP, so put it
-behind a reverse proxy with HTTPS to reach it from outside your network.
+Repeated wrong tokens lock an address out for a while.
