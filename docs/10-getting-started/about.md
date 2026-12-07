@@ -9,8 +9,8 @@ on Android, that's **Settings**, at the bottom of the sidebar.
 The [download page](https://rufin.app/download) lists every package with its commands.
 
 - **Linux:** the [Flatpak on Flathub](https://flathub.org/apps/app.rufin.rufin) works on any
-  distribution. Rufin is also in a Fedora COPR (`screwyy/rufin`), the AUR (`rufin-bin`, or
-  `rufin-git` built from source), nixpkgs (`rufin`) and the
+  distribution. Rufin is also in a Fedora COPR (`screwyy/rufin`), the AUR (`rufin-bin`, or `rufin` and
+  `rufin-git` that are built from source), nixpkgs (`rufin`) and the
   [karioverlay](https://git.fumo.pet/kariga/karioverlay) Gentoo overlay (`media-sound/rufin`).
 - **Windows:** the installer on the
   [latest GitHub release](https://github.com/rufin-app/rufin/releases/latest). It installs for
@@ -21,7 +21,7 @@ The [download page](https://rufin.app/download) lists every package with its com
 
 To build Rufin yourself, see [Build from source](/docs/getting-started/build).
 
-Rufin isn't notarized by Apple, so macOS may refuse to open it. Clear the quarantine flag once
+Rufin isn't notarized by Apple, so you need to clear the quarantine flag once
 after installing:
 
 ```bash
@@ -30,6 +30,6 @@ xattr -dr com.apple.quarantine /Applications/Rufin.app
 
 ### Updates
 
-Package managers and app stores update Rufin themselves. On Windows and with Homebrew,
-**Automatic updates** under **Preferences → General** installs updates when Rufin starts. A
-`.dmg` install you update by hand.
+On Windows and with Homebrew (ARM MacOS), **Automatic updates** under **Preferences → General** installs updates when Rufin starts. On Intel Macs, you need to update the`.dmg` by hand.
+
+
