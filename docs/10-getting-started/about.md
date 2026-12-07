@@ -26,9 +26,6 @@ after installing:
 xattr -dr com.apple.quarantine /Applications/Rufin.app
 ```
 
-To build Rufin yourself, see the
-[build instructions](https://github.com/rufin-app/rufin#building-locally).
-
 ### Updates
 
 Package managers and app stores update Rufin themselves. On Windows and with Homebrew,
