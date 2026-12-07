@@ -39,8 +39,8 @@ Next to the switch, Rufin says what reaches the output for the song that's playi
 - **Bit-perfect:** every decoded sample arrives unchanged. A 16-bit song on a 24-bit DAC counts,
   since padding with zeros changes nothing.
 - **Exclusive:** Rufin has the output to itself, but the song decodes to floating point, as most
-  lossy formats do, and integer hardware can't take that unchanged. Nothing worth mourning: the
-  encoder threw away more than that long ago.
+  lossy formats do, and integer hardware can't take that unchanged. It gets the private room,
+  just not the certificate.
 - **Altered**, followed by what changed: **Resampled** when the output doesn't take the song's
   rate or you left that rate out, **Mixed** to fewer channels, or **Shortened** to fewer bits.
   Rufin also says it once per output and change, so a surprise doesn't go unnoticed.

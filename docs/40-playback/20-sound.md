@@ -3,8 +3,10 @@
 Rufin plays songs back to back without a gap and evens out their loudness. Here's how to
 change that, and how to use the equalizer.
 
-These settings are under **Preferences → Playback** and **Preferences → Equalizer**. The ones you'd change while listening are also
-under **Settings** in the bottom bar on desktop, and in the full-screen player on Android.
+These settings are under **Preferences → Playback** and **Preferences → Equalizer**. The ones
+you'd change while listening are also under **Settings** in the bottom bar on desktop, and in
+the full-screen player on Android. Crossfade, fades, loudness normalization, the equalizer,
+effects and speed are off during [bit-perfect playback](/docs/playback/bit-perfect).
 
 ## Between songs
 
@@ -18,8 +20,8 @@ With crossfade on, **Skip same-album crossfade** keeps songs gapless when they s
 album and album artist. Skipping a song always cuts straight to the next one, and songs
 shorter than the fade plus a second don't crossfade.
 
-**Audio fade on play/pause**, under **Preferences → Playback → Audio**, adds a 300 ms fade
-when you pause or resume.
+**Audio fade on play/pause**, on by default under **Preferences → Playback → Audio**, adds a
+300 ms fade when you pause or resume.
 
 ## Loudness
 
@@ -41,10 +43,10 @@ ReplayGain tags. A song with no value at all plays unchanged.
 Normalization never pushes a song past 0 dBFS at its peak. A song with no known peak is only
 turned down.
 
-For local folders, **Write EBU R128 tags to files**, under **Preferences → Advanced**, saves the measurements as
-`R128_TRACK_GAIN` and `R128_ALBUM_GAIN`, which FLAC, Ogg Vorbis and Opus files can hold.
-Tracks from CUE sheets are skipped. **Preferences → Storage → Clear EBU R128 cache** forgets
-the measurements.
+For local folders, WebDAV and SMB, **Write EBU R128 tags to files**, under **Preferences →
+Advanced**, saves the measurements as `R128_TRACK_GAIN` and `R128_ALBUM_GAIN`, which FLAC,
+Ogg Vorbis and Opus files can hold. Tracks from CUE sheets are skipped. **Preferences →
+Storage → Clear EBU R128 cache** forgets the measurements.
 
 ## Equalizer
 
@@ -71,11 +73,12 @@ effects. Presets stay shared across outputs.
 [AutoEQ](https://github.com/jaakkopasanen/AutoEq) has correction curves for thousands of
 headphones. Search for yours in **Manage**, and Rufin saves its curve as a preset and turns
 it on for this output. When an output's name matches a model AutoEQ knows, Rufin offers it by
-itself.
+itself. Rufin downloads AutoEQ's headphone list from GitHub at most once a week.
 
 Presets import and export as Rufin JSON or Equalizer APO text, from a file or the clipboard.
-APO import reads `Preamp`, `Filter` and `GraphicEQ` lines. Per-channel filters, `Include`,
-`Delay`, `Convolution` and conditions aren't supported.
+APO import reads `Preamp`, `Filter` and `GraphicEQ` lines, and a `GraphicEQ` curve becomes the
+31-band layout. Per-channel filters, `Include`, `Copy`, `Delay`, `Convolution`, `Eval` and
+conditions aren't supported.
 
 ### Audio effects
 
