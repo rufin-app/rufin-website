@@ -2,9 +2,7 @@
 
 ## Logs
 
-**Logs** is in the main menu, and under **Settings** on Android. The web UI has no log: open it
-on the device running Rufin. After a crash, the report is at the top of the log the next time
-Rufin starts.
+**Logs** is in the main menu, and under **Settings** on Android. 
 
 Passwords, tokens and cookies show as `<redacted>`, server addresses as `<server>`, and folder
 paths keep only their last part. Look over a log before you share it anyway.
@@ -21,11 +19,7 @@ Rufin also saves its log here:
 ## Backups
 
 A `.rufin-backup` file holds your settings, sources and what you've made in Rufin, but not
-your music, downloads or caches. It is protected by a password unless you choose not to.
-Backups are under **Preferences → Backups**, not in the web UI.
-
-Each part you restore replaces what you have. Restoring **Settings and sources** removes
-sources the backup lacks, and you may need to choose your local folders again afterwards.
+your music, downloads or caches. You can encrypt the backup with a password. Backups are under **Preferences → Backups**.
 
 ### Automatic backups
 
@@ -40,12 +34,11 @@ uninstall. On Android, the default folder is removed with the app.
 
 At the bottom of **Preferences → Storage**, both resets restart Rufin and delete downloads and
 backups in Rufin's own folders. **Clear all cache** keeps your sources and saved logins, and
-removes your settings, playlists, favorites and history. **Clear all data** removes everything.
+removes your settings, playlists, favorites and history. **Clear all data** removes everything, including the keyring passwords.
 
 ## Uninstall
 
-Remove Rufin the way you installed it. `flatpak uninstall --delete-data app.rufin.rufin` also
-removes the Flatpak's data. On Android, uninstalling removes all of Rufin's data. On other
+Remove Rufin the way you installed it. On Android, uninstalling removes all of Rufin's data; for flatpaks, everything is under the same `app` folder.  On other
 desktops, delete these folders to remove your settings and library:
 
 | System | Folders |
@@ -53,9 +46,6 @@ desktops, delete these folders to remove your settings and library:
 | Linux | `~/.config/rufin`, `~/.local/share/rufin`, `~/.cache/rufin`, `~/.local/state/rufin` |
 | macOS | `~/Library/Application Support/app.rufin.rufin`, `~/Library/Caches/app.rufin.rufin` |
 | Windows | `%APPDATA%\Rufin`, `%LOCALAPPDATA%\Rufin` |
-
-With **Secret storage** set to **System keyring**, under **Preferences → Advanced**, your logins
-stay in the keyring. Run **Clear all data** before uninstalling to remove them.
 
 ## Get help
 
