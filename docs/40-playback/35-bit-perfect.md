@@ -12,7 +12,8 @@ the switch turns it on and off at once. Each output device needs this for once.
 Rufin can hold:
 
 - **Desktop:** a sound card on Linux, an output that allows exclusive mode on Windows, and a
-  Core Audio device on macOS, as long as you play on this device rather than cast.
+  Core Audio device on macOS, as long as you play on this device rather than cast. The Flatpak
+  needs its device access to hold a sound card.
 - **Android:** USB audio devices, such as USB DACs and USB-C headphone adapters. Rufin drives
   them with its own USB audio code, because Android's mixer resamples whatever reaches it.
   Android asks whether Rufin may use the device when it's plugged in.
