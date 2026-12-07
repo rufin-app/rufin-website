@@ -1,7 +1,7 @@
 # Themes
 
 Rufin ignores your desktop's GTK theme. A GTK 4 theme forced with `GTK_THEME` still applies, as
-does `~/.config/gtk-4.0/gtk.css` outside the Flatpak. Android doesn't have **Raised panes**.
+does `~/.config/gtk-4.0/gtk.css` outside the Flatpak.
 
 ## Your own themes
 

@@ -3,8 +3,7 @@
 Most layout settings are under **Preferences → Customization**. The entries in an album, artist or track menu (the
 long-press sheet on Android) are set in its **Menus** tab, and on Android, what swiping a row
 does is under **Layout → Swipe on a row**. A new **Language** applies on desktop after
-restarting Rufin ([help translate](/docs/contributing#translate)). **Type to search** isn't on
-Android.
+restarting Rufin ([help translate](/docs/contributing#translate)).
 
 ## Layout
 

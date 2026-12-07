@@ -29,8 +29,7 @@ or VPN.
 Your media servers see what you play from them. If a server also scrobbles to Last.fm or
 ListenBrainz, connect that account in only one place, or each play counts twice.
 
-Discord Rich Presence needs the Discord desktop app on the same computer, and isn't on
-Android.
+Discord Rich Presence needs the Discord desktop app on the same computer.
 
 ## Private mode
 
