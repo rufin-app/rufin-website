@@ -1,17 +1,13 @@
 # Bit-perfect playback
 
-Bit-perfect playback hands each song to your DAC exactly as the file decodes: no system mixer,
-no resampling, no volume math on the samples. To do that, Rufin takes the output for itself.
+Bit-perfect playback hands each song to your DAC exactly as the file decodes. To do that, Rufin takes the output for itself. Since this will make the output device only usable by Rufin, it is not meant to be an always-on preference.
 
 ## Turning it on
 
 Pick a device under **Audio output** (not **System default**) and turn on **Bit-perfect
 playback** beside it. The first time, Rufin checks the output: it pauses what's playing, plays a
 two-second test tone, and turns bit-perfect playback on once the tone got through. After that,
-the switch turns it on and off at once.
-
-**Set up...** next to the switch opens the output's settings under **Preferences → Playback →
-Bit-perfect playback**. Each output keeps its own.
+the switch turns it on and off at once. Each output device needs this for once.
 
 Rufin can hold:
 
@@ -27,7 +23,7 @@ Rufin can hold:
   on Android, so do calls, notifications and alarms. Rufin lets go of the output after 10 seconds
   paused, and on Linux right away when another app asks for it while Rufin isn't playing.
 - The equalizer, effects, loudness normalization and speed are off, and crossfades play
-  gapless.
+  gapless (when they can).
 - When the device has a volume control of its own, Rufin's volume moves it. Otherwise the level
   is fixed, the volume slider says **Fixed level**, and you turn it down on your amplifier or
   headphones.
@@ -36,14 +32,12 @@ Rufin can hold:
 
 Next to the switch, Rufin says what reaches the output for the song that's playing:
 
-- **Bit-perfect:** every decoded sample arrives unchanged. A 16-bit song on a 24-bit DAC counts,
-  since padding with zeros changes nothing.
+- **Bit-perfect:** every decoded sample arrives unchanged. A 16-bit song on a 24-bit DAC counts for it.
 - **Exclusive:** Rufin has the output to itself, but the song decodes to floating point, as most
-  lossy formats do, and integer hardware can't take that unchanged. It gets the private room,
-  just not the certificate.
+  lossy formats do, and integer hardware can't take that unchanged, though it still gets the exclusive play path.
 - **Altered**, followed by what changed: **Resampled** when the output doesn't take the song's
   rate or you left that rate out, **Mixed** to fewer channels, or **Shortened** to fewer bits.
-  Rufin also says it once per output and change, so a surprise doesn't go unnoticed.
+  Rufin also gives a toast for it once per output and change.
 
 ### How far you can trust it
 
@@ -52,7 +46,7 @@ system that the output really runs that way. How deep that check reaches depends
 
 | System | How Rufin holds the output | What Rufin reads back | How much **Bit-perfect** promises |
 | --- | --- | --- | --- |
-| Linux | Asks PipeWire or PulseAudio to step aside, then opens the sound card directly | The rate and format the kernel set on the hardware | As much as you trust your kernel's sound driver, the last code that touches the samples. High. |
+| Linux | Asks PipeWire or PulseAudio to step aside, then opens the sound card directly | The rate and format the kernel set on the hardware | As much as you trust Linux kernel's sound driver, high. |
 | Windows | Exclusive mode | That the output is Rufin's alone, not what the hardware runs at | High: Windows' mixer is out of the way, but a driver could still convert without saying. |
 | macOS | Hog mode, setting the device's rate and bit depth for each song | That it's Rufin's alone, and the rate and format the device runs at | High for up to 24 bits: Core Audio takes floating point from apps, which holds 24-bit samples exactly. |
 | Android | Its own USB audio driver; Android's mixer never sees the audio | The rate, where the device reports it | As high as it gets: Rufin itself fills the packets the device receives. |
@@ -62,7 +56,7 @@ as its own volume, filters or upsampling, nobody gets to see.
 
 ## Output settings
 
-Under **Preferences → Playback → Bit-perfect playback**, each output Rufin can hold has:
+Under **Preferences → Playback → Audio → Bit-perfect playback**, each output Rufin can hold has:
 
 - **Test tone:** plays the check again, pausing what's playing.
 - **Rates:** tap a rate to leave it out, for receivers that fumble some rates or take long to
