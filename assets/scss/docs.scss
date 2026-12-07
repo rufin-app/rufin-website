@@ -1,5 +1,11 @@
 @use "page" as *;
 
+// Search results can make a short page tall enough to scroll; keeping the scrollbar's room
+// stops the page, navbar included, from shifting sideways when that happens
+html {
+	scrollbar-gutter: stable;
+}
+
 #docs {
 	display: grid;
 	grid-template-columns: 300px minmax(0, 1fr);
