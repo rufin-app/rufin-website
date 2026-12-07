@@ -7,10 +7,7 @@ These settings are under **Preferences → Playback → Audio** unless noted.
 On desktop, each song plays at its own sample rate and channel count when the output accepts
 them. Android plays mono up to 7.1 in the standard layouts and mixes others down to stereo.
 The system's mixer applies, and on Android it resamples; for untouched samples, turn on
-[Bit-perfect playback](/docs/playback/bit-perfect). The default **Perceptual** volume scale
-gives finer control at the low end.
-
-When the output is unplugged, playback pauses until it's back.
+[Bit-perfect playback](/docs/playback/bit-perfect).
 
 ### AirPlay on a Mac
 

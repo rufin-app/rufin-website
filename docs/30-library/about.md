@@ -3,24 +3,19 @@
 The library shows one source at a time, but Playlists, Smart Playlists and Radio cover every
 source. **Search** and **Moods** are hidden from the sidebar by default; **Preferences →
 Customization → Layout → Sidebar items** shows them. Moods needs Mood tags and isn't
-supported for Jellyfin. An artist's **Appears On** holds albums where the artist is only a
-track artist.
+supported for Jellyfin.
 
 ## Search
 
-Rufin ignores case and accents, and every word you type has to appear, in any order. Tracks
-match on title, artists, album, album artists, comment, year, genre and mood. There are no
-field names, quotes or operators.
+Tracks match on title, artists, album, album artists, comment, year, genre and mood. There are
+no field names, quotes or operators. While a server is out of reach, search finds only tracks
+you can play offline.
 
-While a server is out of reach, search finds only tracks you can play offline.
-
-**By Lyrics** searches the lyrics of every source. Words in double quotes stay together as a
-phrase. It finds only lyrics already downloaded; to search all of a server's, set
+**By Lyrics** finds only lyrics already downloaded; to search all of a server's, set
 **Preferences → Storage → Lyrics** to **Download Automatically**.
 
 In **Filter**, **Lossless** is FLAC, ALAC, WAV, AIFF, APE, WavPack, TTA, DSD or any track that
-reports a bit depth, and **Hi-res** is lossless above 16 bits or 48 kHz. **Videos** includes
-tracks with a paired video. Unrated items never match a **Rating** filter.
+reports a bit depth, and **Hi-res** is lossless above 16 bits or 48 kHz.
 
 ## How files are grouped
 

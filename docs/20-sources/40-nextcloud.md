@@ -21,8 +21,8 @@ changed tags within a day, or at once with **Resync Library**. See
 
 ## Through WebDAV
 
-Add a **WebDAV** source and press **Sign in with Nextcloud**. Rufin gets an app password,
-which Nextcloud lists under **Settings → Security**, where you can revoke it.
+**Sign in with Nextcloud** creates an app password, listed in Nextcloud under **Settings →
+Security**.
 
 Changes show up within 5 minutes, and Rufin reads everything again every hour. Files Nextcloud
 doesn't know about yet, such as ones copied onto its disk directly, show up only after

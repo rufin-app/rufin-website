@@ -21,9 +21,5 @@ Local, WebDAV and SMB libraries.
 
 ## Smart playlists
 
-Smart playlists are Rufin's own on every source and sync over Rufin Connect. Text rules
-ignore case, and Artist, Genre and Mood match each of a track's values. "Not in the last"
-also matches tracks never played. **Random** order shuffles anew each time.
-
-Play counts and last plays are the server's on a server, and Rufin's own listens on Local,
+Smart playlists are Rufin's own on every source and sync over Rufin Connect. Play counts and last plays are the server's on a server, and Rufin's own listens on Local,
 WebDAV and SMB. **Plays from** counts Rufin's listens only.

@@ -1,10 +1,8 @@
 # System
 
-## Media controls and tray
+While music plays, Rufin keeps the system awake.
 
-Rufin takes media keys and the system's media controls on every platform. On Linux, they can
-also change the volume and show the current lyrics. While music plays, Rufin keeps the system
-awake.
+## Tray
 
 **Keep Rufin running after closing the window** also turns on the tray icon. On Linux, the
 tray needs a desktop that shows StatusNotifierItem icons.

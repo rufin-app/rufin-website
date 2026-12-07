@@ -13,10 +13,9 @@ Rufin takes the first of these that has lyrics:
    timing, singers and translations.
 4. **Online:** LRCLIB, NetEase, Genius and SimpMusic.
 
-**Prefer server lyrics**, on by default, asks the server before the online services. With
-**Karaoke mode** on, also the default, lyrics with word timing win over earlier ones without.
-The providers are under
-**Preferences → Integrations → Lyrics**; LRCLIB and NetEase are on by default.
+**Prefer server lyrics** asks the server before the online services. With **Karaoke mode** on,
+lyrics with word timing win over earlier ones without. The providers are under
+**Preferences → Integrations → Lyrics**.
 
 A video's subtitles are its lyrics too: see
 [Videos](/docs/library/videos#subtitles-and-chapters).
@@ -49,6 +48,5 @@ tracks save to their file through [Local File Access](/docs/sources#local-file-a
 lyrics a track has none of, use the **Lyrics** page of **Edit
 metadata**.
 
-**Save lyrics automatically**, off by default, saves lyrics found online. **Preferences →
-Storage → Lyrics** set to **Download Automatically** fetches every server track's lyrics ahead
-of time.
+**Preferences → Storage → Lyrics** set to **Download Automatically** fetches every server
+track's lyrics ahead of time.

@@ -8,7 +8,7 @@ of unknown length counts after 4 minutes. Time you seek past doesn't count. Inte
 isn't recorded. Skipping a track before it counts, with more than 5 seconds left, records a
 skip.
 
-**History** keeps your last 100 listens. On local folders, WebDAV and SMB, play counts are
+On local folders, WebDAV and SMB, play counts are
 Rufin's own; servers show their own count. The listening overview opens by itself around the
 end of each month and year; change that under **Preferences → Advanced → Listening overview**.
 

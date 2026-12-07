@@ -12,9 +12,7 @@ text subtitles show as its lyrics.
 
 While the server is your current source, its other apps can control Rufin like any of their
 sessions. With **Override server recommendations** off, under **Preferences → Playback → Auto
-DJ**, radios from a track, album, artist, genre or playlist use the server's Instant Mix, and
-Rufin adds its own picks when the mix runs short.
+DJ**, radios use the server's Instant Mix.
 
 With **Allow permanently deleting tracks** on, under **Preferences → Advanced**, deleting a
-track asks the server to delete it. Music videos come from a Music Videos library on the
-server, and you pair them with tracks by hand; see [Videos](/docs/library/videos).
+track asks the server to delete it.

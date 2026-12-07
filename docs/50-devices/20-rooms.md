@@ -1,8 +1,7 @@
 # Rooms
 
-A room lets friends listen to the same queue at the same time, each on their own device and
-from their own library, with no account or server. On Android, **Rooms** is under
-**Actions**.
+A room plays from each listener's own library, with no account or server. On Android,
+**Rooms** is under **Actions**.
 
 A room starts with the host's queue, and shuffle, repeat and Auto DJ belong to it while it
 lasts. Your own queue comes back, paused, when you leave. A room holds up to 16 listeners

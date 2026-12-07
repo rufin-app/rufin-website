@@ -21,9 +21,8 @@ Two devices that are never on together still sync through a third device, or thr
 
 ## Playback and music between devices
 
-**Continue from** appears in the **Controller** menu on desktop and under **Actions** on
-Android when another device played more recently. It takes over that queue where it
-stopped, and pauses the other device if it's online.
+**Continue from**, in the **Controller** menu on desktop and under **Actions** on Android, shows
+when another device played more recently.
 
 Each device's local folders show on the others as a read-only source named after that
 device, while it's online and running Rufin. It plays at this device's audio quality, and

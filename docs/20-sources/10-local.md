@@ -1,8 +1,8 @@
 # Local folders
 
-All your music folders form one source, **Local**. Rufin reads the files' tags itself, keeps
-favorites, ratings and play counts, and writes tag, lyrics and playlist edits back to the
-files. The [files Rufin reads](/docs/sources#files-rufin-reads) are the same for WebDAV and SMB.
+All your music folders form one source, **Local**. Rufin keeps its favorites, ratings and play
+counts, and writes tag, lyrics and playlist edits to the files. It reads the same
+[files](/docs/sources#files-rufin-reads) as WebDAV and SMB.
 
 ## When changes show up
 
@@ -17,11 +17,8 @@ On Android, a change shows up when Android reports it, and at the hourly check.
   limit is reached, the folders left over show **Changes Found Hourly** under **Preferences →
   Library → Local**, and their changes show up at the hourly check. Raise the limit, for example with
   `sudo sysctl fs.inotify.max_user_watches=524288`, and keep it in `/etc/sysctl.d/`.
-- **Unplugged drives:** a folder that's gone keeps its tracks, and on desktop shows
-  **Unavailable** under **Preferences → Library → Local**. **Locate Folder** points Rufin to
-  where it is now.
-
-[Resync Library](/docs/sources#keeping-up-with-changes) reads everything again.
+- **Unplugged drives:** a folder that's gone keeps its tracks. **Locate Folder**, under
+  **Preferences → Library → Local**, points Rufin to where it is now.
 
 ## Flatpak
 
@@ -37,11 +34,10 @@ flatpak override --user --filesystem=xdg-music app.rufin.rufin
 Use the folder's path in place of `xdg-music` if your music is elsewhere, then add the folder
 again in Rufin.
 
-## Excluded folders
+## Excluded folders and deleting
 
-**Excluded folders**, under **Preferences → Library → Local**, leaves a folder and everything
-in it out. A relative path starts at each music folder. Android has excluded folders for
-WebDAV and SMB only.
+A relative path in **Excluded folders** starts at each music folder. Android has excluded
+folders for WebDAV and SMB only.
 
 Deleting a track deletes its file only with **Allow permanently deleting tracks** on, under
 **Preferences → Advanced**.

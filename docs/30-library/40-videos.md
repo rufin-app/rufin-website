@@ -38,4 +38,4 @@ reads:
 
 Blu-ray, DVD and DVB picture subtitles, and ASS tracks inside a video, keep their own look. A
 paired track shows its own lyrics instead. Other audio tracks are under the subtitles button in
-fullscreen, and chapters are marked on the fullscreen seek bar.
+fullscreen.

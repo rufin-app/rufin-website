@@ -1,7 +1,7 @@
 # Sources
 
 A source is where your music comes from: folders on this device, a WebDAV or SMB share, or a
-Jellyfin, Emby, Plex, Navidrome or other Subsonic server. Rufin shows one source at a time.
+Jellyfin, Emby, Plex, Navidrome or other Subsonic server.
 
 Browsing works while a server is out of reach. Playing still needs the server, unless the track
 is [downloaded](/docs/library/downloads) or found through [Local File Access](#local-file-access).
@@ -26,8 +26,7 @@ source, favorites and ratings included.
 ## Keeping up with changes
 
 Rufin keeps the selected source up to date; another source catches up when you select it.
-**Resync Library**, in the main menu or with F5, reads the selected source again now. It
-doesn't make a server scan its files.
+**Resync Library** doesn't make a server scan its files.
 
 ## Files Rufin reads
 
@@ -52,16 +51,10 @@ Windows and macOS, online-only files in a cloud folder aren't opened, so a scan 
 them. [How files are grouped](/docs/library#how-files-are-grouped) covers the tags Rufin uses
 for albums and artists.
 
-## Local address
-
-With a **Local Address** set on a Jellyfin, Emby or Subsonic server, Rufin uses it when the
-server is reachable there, and the **Server Address** otherwise. Plex finds its own addresses.
-
 ## Local File Access
 
-When a server's music files are also on this device, on the same disk or a mounted share, Rufin
-can use them. Tracks play from disk, and tag and lyrics edits the server can't take are
-written to the files.
+When a server's music files are also on this device, on the same disk or a mounted share,
+tracks play from disk, and tag and lyrics edits the server can't take are written to the files.
 
 It's in the server's settings under **Preferences → Library**, at **Local File Access → Local
 File Mapping** (**Local File Mapping** on Android). Rufin swaps the **Server Prefix** of each server path for the **Local
