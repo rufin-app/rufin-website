@@ -11,15 +11,9 @@ from an installed Rufin.
 ## Linux development container
 
 With Docker or Podman, the container keeps the build dependencies off your system. It builds
-the Linux app, Flatpak and packages, but can't start Rufin.
+the Linux app, Flatpak and packages, but can't start Rufin (unless you are on Fedora with the dependencies, or just use the flatpak).
 
-```bash
-just container setup
-just build
-```
-
-`just container disable` goes back to native builds. With Nix, `nix develop` gives you the
-dependencies instead.
+```just container setup``` sets up the container and make all the `just` commands route through the container, so you can run `just build` or `just build flatpak`. `just container disable` removes this routing. Nix users can use `nix develop` and get the Cachix build cache from `master`.
 
 ## Native build
 
