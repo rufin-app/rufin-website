@@ -1,8 +1,7 @@
 # Getting started
 
 Rufin runs on Linux, Windows, macOS and Android. A headless Rufin, for example on a home
-server, is used from any browser through its [web UI](/docs/devices/web-ui). Settings paths in these docs start at **Preferences**;
-on Android, that's **Settings**, at the bottom of the sidebar.
+server, is used from any browser through its [web UI](/docs/devices/web-ui). 
 
 ## Install
 
