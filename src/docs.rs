@@ -8,6 +8,10 @@
 //! - `docs/thing/about.md` -> `/docs/thing`
 //! - `docs/thing/setup.md` -> `/docs/thing/setup`
 //!
+//! A leading number sets the order in the sidebar and stays out of the URL and title:
+//! `docs/20-library/10-search.md` -> `/docs/library/search`. Names sort as text, so give
+//! siblings numbers of the same width. Unnumbered names follow, alphabetically.
+//!
 //! A folder without an `about.md` still gets a page that lists what is inside it.
 //! Other files (images, ...) are served as they are: `docs/thing/shot.png` -> `/docs/thing/shot.png`.
 
@@ -26,9 +30,13 @@ struct Folder {
     route: String,
     title: String,
     about: Option<PathBuf>,
-    /// The `.md` files in this folder, except `about.md`
-    pages: Vec<Page>,
-    folders: Vec<Folder>,
+    /// The `.md` files in this folder, except `about.md`, and its subfolders, in sidebar order
+    children: Vec<Node>,
+}
+
+enum Node {
+    Page(Page),
+    Folder(Folder),
 }
 
 struct Page {
@@ -52,8 +60,7 @@ fn scan_root() -> io::Result<Folder> {
             route: ROOT.into(),
             title: "Docs".into(),
             about: None,
-            pages: Vec::new(),
-            folders: Vec::new(),
+            children: Vec::new(),
         });
     }
     scan(dir, ROOT.into(), "Docs")
@@ -66,24 +73,27 @@ fn scan(dir: &Path, route: String, name: &str) -> io::Result<Folder> {
     let subdirs: Vec<String> = entries
         .iter()
         .filter(|e| e.path().is_dir())
-        .map(|e| e.file_name().to_string_lossy().into_owned())
+        .map(|e| unnumbered(&e.file_name().to_string_lossy()).to_owned())
         .collect();
 
     let mut folder = Folder {
         route,
         title: String::new(),
         about: None,
-        pages: Vec::new(),
-        folders: Vec::new(),
+        children: Vec::new(),
     };
 
     for entry in entries {
         let path = entry.path();
         let file_name = entry.file_name().to_string_lossy().into_owned();
         if path.is_dir() {
-            let route = format!("{}/{file_name}", folder.route);
-            folder.folders.push(scan(&path, route, &file_name)?);
+            let name = unnumbered(&file_name);
+            let route = format!("{}/{name}", folder.route);
+            folder
+                .children
+                .push(Node::Folder(scan(&path, route, name)?));
         } else if let Some(stem) = file_name.strip_suffix(".md") {
+            let stem = unnumbered(stem);
             if stem == ABOUT {
                 folder.about = Some(path);
             } else if subdirs.iter().any(|d| d == stem) {
@@ -92,11 +102,11 @@ fn scan(dir: &Path, route: String, name: &str) -> io::Result<Folder> {
                     path.display()
                 );
             } else {
-                folder.pages.push(Page {
+                folder.children.push(Node::Page(Page {
                     route: format!("{}/{stem}", folder.route),
                     title: title_of(&path, stem),
                     path,
-                });
+                }));
             }
         }
     }
@@ -106,6 +116,20 @@ fn scan(dir: &Path, route: String, name: &str) -> io::Result<Folder> {
         None => prettify(name),
     };
     Ok(folder)
+}
+
+/// `20-library` -> `library`: the name without its ordering number
+fn unnumbered(name: &str) -> &str {
+    match name.split_once('-') {
+        Some((number, rest))
+            if !number.is_empty()
+                && !rest.is_empty()
+                && number.bytes().all(|b| b.is_ascii_digit()) =>
+        {
+            rest
+        }
+        _ => name,
+    }
 }
 
 /// The page title: the first `# Heading` in the file, or else the file name
@@ -138,17 +162,22 @@ fn find<'a>(folder: &'a Folder, route: &str) -> Option<(&'a str, Content<'a>)> {
         };
         return Some((&folder.title, content));
     }
-    if let Some(page) = folder.pages.iter().find(|p| p.route == route) {
-        return Some((&page.title, Content::Markdown(&page.path)));
-    }
-    folder.folders.iter().find_map(|sub| find(sub, route))
+    folder.children.iter().find_map(|child| match child {
+        Node::Page(page) if page.route == route => {
+            Some((page.title.as_str(), Content::Markdown(&page.path)))
+        }
+        Node::Page(_) => None,
+        Node::Folder(sub) => find(sub, route),
+    })
 }
 
 fn all_routes(folder: &Folder, out: &mut Vec<String>) {
     out.push(folder.route.clone());
-    out.extend(folder.pages.iter().map(|p| p.route.clone()));
-    for sub in &folder.folders {
-        all_routes(sub, out);
+    for child in &folder.children {
+        match child {
+            Node::Page(page) => out.push(page.route.clone()),
+            Node::Folder(sub) => all_routes(sub, out),
+        }
     }
 }
 
@@ -160,20 +189,30 @@ fn escape(text: &str) -> String {
 }
 
 fn link(route: &str, title: &str, current: &str) -> String {
-    let active = if route == current { r#" aria-current="page""# } else { "" };
-    format!(r#"<a href="{}"{active}>{}</a>"#, escape(route), escape(title))
+    let active = if route == current {
+        r#" aria-current="page""#
+    } else {
+        ""
+    };
+    format!(
+        r#"<a href="{}"{active}>{}</a>"#,
+        escape(route),
+        escape(title)
+    )
 }
 
 /// The navigation tree shown next to every docs page
 fn sidebar(folder: &Folder, current: &str) -> String {
     let mut out = format!("<li>{}", link(&folder.route, &folder.title, current));
-    if !folder.pages.is_empty() || !folder.folders.is_empty() {
+    if !folder.children.is_empty() {
         out.push_str("<ul>");
-        for page in &folder.pages {
-            out += &format!("<li>{}</li>", link(&page.route, &page.title, current));
-        }
-        for sub in &folder.folders {
-            out += &sidebar(sub, current);
+        for child in &folder.children {
+            match child {
+                Node::Page(page) => {
+                    out += &format!("<li>{}</li>", link(&page.route, &page.title, current));
+                }
+                Node::Folder(sub) => out += &sidebar(sub, current),
+            }
         }
         out.push_str("</ul>");
     }
@@ -226,12 +265,16 @@ fn slug(words: &str) -> String {
 }
 
 fn listing(folder: &Folder) -> String {
-    let mut out = format!(r#"<h1>{}</h1><ul class="docs-listing">"#, escape(&folder.title));
-    for page in &folder.pages {
-        out += &format!("<li>{}</li>", link(&page.route, &page.title, ""));
-    }
-    for sub in &folder.folders {
-        out += &format!("<li>{}</li>", link(&sub.route, &sub.title, ""));
+    let mut out = format!(
+        r#"<h1>{}</h1><ul class="docs-listing">"#,
+        escape(&folder.title)
+    );
+    for child in &folder.children {
+        let (route, title) = match child {
+            Node::Page(page) => (&page.route, &page.title),
+            Node::Folder(sub) => (&sub.route, &sub.title),
+        };
+        out += &format!("<li>{}</li>", link(route, title, ""));
     }
     out.push_str("</ul>");
     out
@@ -281,7 +324,28 @@ pub fn asset(route: &str) -> Option<PathBuf> {
     if !rest.components().all(|c| matches!(c, Component::Normal(_))) {
         return None;
     }
-    let path = Path::new(DIR).join(rest);
+    // Folders are found by their name without the ordering number, as their routes are
+    let mut path = PathBuf::from(DIR);
+    let mut parts = rest.components().peekable();
+    while let Some(part) = parts.next() {
+        let name = part.as_os_str();
+        if parts.peek().is_none() {
+            path.push(name);
+            break;
+        }
+        let name = name.to_str()?;
+        path = fs::read_dir(&path)
+            .ok()?
+            .filter_map(Result::ok)
+            .map(|e| e.path())
+            .find(|dir| {
+                dir.is_dir()
+                    && dir
+                        .file_name()
+                        .and_then(|n| n.to_str())
+                        .is_some_and(|n| unnumbered(n) == name)
+            })?;
+    }
     (path.is_file() && path.extension().is_none_or(|ext| ext != "md")).then_some(path)
 }
 
@@ -290,16 +354,20 @@ pub fn copy_assets(out_dir: &Path) -> io::Result<()> {
     fn copy(from: &Path, to: &Path) -> io::Result<()> {
         for entry in fs::read_dir(from)? {
             let path = entry?.path();
-            let target = to.join(path.file_name().unwrap());
+            let name = path.file_name().unwrap();
             if path.is_dir() {
-                copy(&path, &target)?;
+                copy(&path, &to.join(unnumbered(&name.to_string_lossy())))?;
             } else if path.extension().is_none_or(|ext| ext != "md") {
                 fs::create_dir_all(to)?;
-                fs::copy(&path, target)?;
+                fs::copy(&path, to.join(name))?;
             }
         }
         Ok(())
     }
     let dir = Path::new(DIR);
-    if dir.is_dir() { copy(dir, out_dir) } else { Ok(()) }
+    if dir.is_dir() {
+        copy(dir, out_dir)
+    } else {
+        Ok(())
+    }
 }
