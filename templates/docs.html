@@ -12,7 +12,8 @@
 		{{ navbar }}
 		<div id="docs">
 			<nav class="docs-sidebar card" aria-label="Documentation">
-				<div class="docs-search" role="search">
+				<!-- Hidden until the script below shows it: searching needs JavaScript -->
+				<div class="docs-search" role="search" hidden>
 					<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
 					<input type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false" data-index="{{ search_index }}" />
 					<kbd>/</kbd>
@@ -44,6 +45,7 @@
 				const count = results.querySelector(".docs-search-count");
 				const list = results.querySelector("ul");
 				const tree = sidebar.querySelector(".docs-tree");
+				box.hidden = false;
 
 				// Fetched the first time it's needed; a failed fetch is tried again on the next key
 				let loading = null;
