@@ -23,10 +23,24 @@ Rufin can hold:
   on Android, so do calls, notifications and alarms. Rufin lets go of the output after 10 seconds
   paused, and on Linux right away when another app asks for it while Rufin isn't playing.
 - The equalizer, effects, loudness normalization and speed are off, and crossfades play
-  gapless (when they can).
+  gapless (when they can, see [Gaps between songs](#gaps-between-songs)).
 - When the device has a volume control of its own, Rufin's volume moves it. Otherwise the level
   is fixed, the volume slider says **Fixed level**, and you turn it down on your amplifier or
   headphones.
+
+### Gaps between songs
+
+The output runs at one rate at a time, so whether the next song follows without a gap depends
+on it:
+
+- **Same rate and channels:** gapless, like any other output. Most albums stay at one rate
+  throughout.
+- **A lossless song at another rate,** say a 44.1 kHz album after a 96 kHz one: the current song
+  plays to its end, then the output switches rate, with a short silence while the device locks
+  on, plus your **Lock delay**.
+- **A lossy song** (MP3, AAC, Ogg Vorbis, Opus...): stays gapless, converted to the rate already
+  playing. The label says so.
+- **Dolby or DTS passed to a receiver:** starts on its own, with a short gap before and after.
 
 ## The label
 
