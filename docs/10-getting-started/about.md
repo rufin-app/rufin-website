@@ -19,6 +19,8 @@ The [download page](https://rufin.app/download) lists every package with its com
 - **Android:** 7.0 or newer, from [F-Droid](https://f-droid.org/packages/app.rufin.rufin/), or
   from [Obtainium](https://obtainium.imranr.dev/) with `https://github.com/rufin-app/rufin`.
 
+To build Rufin yourself, see [Build from source](/docs/getting-started/build).
+
 Rufin isn't notarized by Apple, so macOS may refuse to open it. Clear the quarantine flag once
 after installing:
 

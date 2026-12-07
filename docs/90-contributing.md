@@ -13,7 +13,7 @@ hasn't already been reported.
 Fix bugs or add features by opening a pull request on
 [GitHub](https://github.com/rufin-app/rufin). Before you start, read the
 [contributing guide](https://github.com/rufin-app/rufin/blob/master/CONTRIBUTING.md),
-and see the [build instructions](https://github.com/rufin-app/rufin#building-locally)
+and see the [build instructions](/docs/getting-started/build)
 to get Rufin running from source.
 
 ## Translate
