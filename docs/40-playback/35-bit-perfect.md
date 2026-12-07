@@ -1,0 +1,86 @@
+# Bit-perfect playback
+
+Bit-perfect playback hands each song to your DAC exactly as the file decodes: no system mixer,
+no resampling, no volume math on the samples. To do that, Rufin takes the output for itself.
+
+## Turning it on
+
+Pick a device under **Audio output** (not **System default**) and turn on **Bit-perfect
+playback** beside it. The first time, Rufin checks the output: it pauses what's playing, plays a
+two-second test tone, and turns bit-perfect playback on once the tone got through. After that,
+the switch turns it on and off at once.
+
+**Set up...** next to the switch opens the output's settings under **Preferences → Playback →
+Bit-perfect playback**. Each output keeps its own.
+
+Rufin can hold:
+
+- **Desktop:** a sound card on Linux, an output that allows exclusive mode on Windows, and a
+  Core Audio device on macOS, as long as you play on this device rather than cast.
+- **Android:** USB audio devices, such as USB DACs and USB-C headphone adapters. Rufin drives
+  them with its own USB audio code, because Android's mixer resamples whatever reaches it.
+  Android asks whether Rufin may use the device when it's plugged in.
+
+## While it's on
+
+- Other apps aren't heard on the output. On Linux, the sound card's other outputs go quiet too;
+  on Android, so do calls, notifications and alarms. Rufin lets go of the output after 10 seconds
+  paused, and on Linux right away when another app asks for it while Rufin isn't playing.
+- The equalizer, effects, loudness normalization and speed are off, and crossfades play
+  gapless.
+- When the device has a volume control of its own, Rufin's volume moves it. Otherwise the level
+  is fixed, the volume slider says **Fixed level**, and you turn it down on your amplifier or
+  headphones.
+
+## The label
+
+Next to the switch, Rufin says what reaches the output for the song that's playing:
+
+- **Bit-perfect:** every decoded sample arrives unchanged. A 16-bit song on a 24-bit DAC counts,
+  since padding with zeros changes nothing.
+- **Exclusive:** Rufin has the output to itself, but the song decodes to floating point, as most
+  lossy formats do, and integer hardware can't take that unchanged. Nothing worth mourning: the
+  encoder threw away more than that long ago.
+- **Altered**, followed by what changed: **Resampled** when the output doesn't take the song's
+  rate or you left that rate out, **Mixed** to fewer channels, or **Shortened** to fewer bits.
+  Rufin also says it once per output and change, so a surprise doesn't go unnoticed.
+
+### How far you can trust it
+
+Rufin compares what each song decodes to with what it hands the output, then checks with the
+system that the output really runs that way. How deep that check reaches depends on the system:
+
+| System | How Rufin holds the output | What Rufin reads back | How much **Bit-perfect** promises |
+| --- | --- | --- | --- |
+| Linux | Asks PipeWire or PulseAudio to step aside, then opens the sound card directly | The rate and format the kernel set on the hardware | As much as you trust your kernel's sound driver, the last code that touches the samples. High. |
+| Windows | Exclusive mode | That the output is Rufin's alone, not what the hardware runs at | High: Windows' mixer is out of the way, but a driver could still convert without saying. |
+| macOS | Hog mode, setting the device's rate and bit depth for each song | That it's Rufin's alone, and the rate and format the device runs at | High for up to 24 bits: Core Audio takes floating point from apps, which holds 24-bit samples exactly. |
+| Android | Its own USB audio driver; Android's mixer never sees the audio | The rate, where the device reports it | As high as it gets: Rufin itself fills the packets the device receives. |
+
+On every system the label stops at the output's plug. What the DAC or receiver does inside, such
+as its own volume, filters or upsampling, nobody gets to see.
+
+## Output settings
+
+Under **Preferences → Playback → Bit-perfect playback**, each output Rufin can hold has:
+
+- **Test tone:** plays the check again, pausing what's playing.
+- **Rates:** tap a rate to leave it out, for receivers that fumble some rates or take long to
+  switch. A song at a rate left out plays at the nearest higher whole multiple you kept, so
+  44.1 kHz becomes 88.2 kHz, or else at the highest rate you kept.
+- **Lock delay (ms):** silence before playback, for receivers that miss the first moment while
+  they lock on.
+- **Full mode** (Android): many USB-C adapters start in a basic mode that only plays 48 kHz.
+  Full mode switches them to their full set of rates, such as 44.1 kHz. Some phones then need
+  the adapter replugged, and if a phone doesn't allow the switch at all, Rufin says so and stops
+  offering it.
+
+## Dolby and DTS
+
+On Linux, a held HDMI output gets AC-3, E-AC-3 and DTS undecoded when the receiver reports it
+decodes them. An S/PDIF output can't report anything, so you tick **Dolby Digital** and **DTS**
+under **Your receiver decodes**; S/PDIF can't carry Dolby Digital Plus. A DTS-HD track, or an
+AC-3 track with E-AC-3 additions, reaches the receiver as its core only, labeled **Core stream
+only**. Other systems decode these formats on a held output. See also
+[Dolby and DTS passthrough](/docs/playback/output#dolby-and-dts-passthrough) for outputs Rufin
+shares.

@@ -6,7 +6,8 @@ These settings are under **Preferences → Playback → Audio** unless noted.
 
 On desktop, each song plays at its own sample rate and channel count when the output accepts
 them. Android plays mono up to 7.1 in the standard layouts and mixes others down to stereo.
-The system's mixer applies, and on Android it resamples. The default **Perceptual** volume scale
+The system's mixer applies, and on Android it resamples; for untouched samples, turn on
+[Bit-perfect playback](/docs/playback/bit-perfect). The default **Perceptual** volume scale
 gives finer control at the low end.
 
 When the output is unplugged, playback pauses until it's back. The web UI plays on the
@@ -23,7 +24,8 @@ AC-3, E-AC-3 and DTS tracks go to your receiver undecoded when the output accept
 nothing would change the sound: volume at 100%, speed 1×, the equalizer and effects off for
 this output, and loudness normalization leaving the level alone. A track passed through
 doesn't crossfade. On Android this takes Android 10 or later and an output that takes the
-format, such as HDMI to a receiver.
+format, such as HDMI to a receiver. For outputs Rufin holds, see
+[Bit-perfect playback](/docs/playback/bit-perfect#dolby-and-dts).
 
 ## Casting
 
