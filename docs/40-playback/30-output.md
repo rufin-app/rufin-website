@@ -9,6 +9,13 @@ them. Android plays mono up to 7.1 in the standard layouts and mixes others down
 The system's mixer applies, and on Android it resamples; for untouched samples, turn on
 [Bit-perfect playback](/docs/playback/bit-perfect).
 
+### A device you picked
+
+With **Audio output** at **System default**, Rufin plays where the system sends sound and moves
+with it. A device you pick keeps Rufin's sound: when it's unplugged or switched off, playback
+stops and carries on once the device is back, and on Linux the system's sound settings can't
+move Rufin to another device. To play elsewhere, change **Audio output**.
+
 ### AirPlay on a Mac
 
 Keep **Audio output** at **System default**, then pick the AirPlay speaker in Control Center
