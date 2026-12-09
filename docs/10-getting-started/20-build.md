@@ -1,12 +1,3 @@
-# Build from source
-
-```bash
-git clone https://github.com/rufin-app/rufin.git
-cd rufin
-```
-
-A local build shows as **Rufin (Development)** and keeps its own settings and library, apart
-from an installed Rufin.
 
 ## Linux development container
 
@@ -69,16 +60,17 @@ brew install \
   librsvg game-music-emu libnice-gstreamer libopenmpt libsoup meson ninja openssl@3 wavpack
 ```
 
-Then build and run:
+Then build:
 
 ```bash
-just debug
+just build
 ```
 
 On Windows, `just build` makes an installer, and on macOS a `.dmg`, in
 `.local/artifacts/`. The first macOS build creates a local signing identity, and may ask for
 its key once: choose **Always Allow**.
 
+On Linux, you can actually **just** run `just debug` or `just debug flatpak`, which builds and also starts the debug build.
 ## Android
 
 Android builds run on Linux or macOS. See the

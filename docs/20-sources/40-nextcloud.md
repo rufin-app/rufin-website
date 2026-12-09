@@ -3,11 +3,10 @@
 Rufin reaches Nextcloud and ownCloud two ways: through the
 [Music app](https://apps.nextcloud.com/apps/music) as a Subsonic server, or through WebDAV.
 
-## Through the Music app (recommended)
+## Through the Music app 
 
 The Music app serves your library over the Subsonic API. Rufin then gets favorites, ratings and
-play counts saved on the server, the server's artwork, and a first sync that doesn't read every
-file over the network.
+play counts saved on the server, the server's artwork, and a cheaper sync. The disadvantage is, you would not get metadata editing.
 
 Add an **OpenSubsonic** source with the address the Music app's settings show, such as
 `https://cloud.example.org/index.php/apps/music/subsonic`. Turn on **Use API key** (**API key**

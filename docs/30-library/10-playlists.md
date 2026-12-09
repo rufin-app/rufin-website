@@ -2,8 +2,7 @@
 
 ## Where a playlist lives
 
-Jellyfin, Emby, Plex and OpenSubsonic servers keep their own playlists. Jellyfin and Plex
-playlists can't hold a track twice.
+Jellyfin, Emby, Plex and OpenSubsonic servers keep their own playlists. 
 
 Rufin keeps the playlists of Local, WebDAV and SMB sources, and any you choose to keep in
 Rufin when you create them. Those can mix sources and sync over

@@ -2,8 +2,7 @@
 
 The library shows one source at a time, but Playlists, Smart Playlists and Radio cover every
 source. **Search** and **Moods** are hidden from the sidebar by default; **Preferences →
-Customization → Layout → Sidebar items** shows them. Moods needs Mood tags and isn't
-supported for Jellyfin.
+Customization → Layout → Sidebar items** shows them. 
 
 ## Search
 
@@ -16,7 +15,9 @@ you can play offline.
 
 In **Filter**, **Lossless** is FLAC, ALAC, WAV, AIFF, APE, WavPack, TTA, DSD or any track that
 reports a bit depth, and **Hi-res** is lossless above 16 bits or 48 kHz.
-
+## Organization
+  
+Rufin gives you to organize your library. On top of playlists and smart playlists, you can create folders in both these routes; and a folder can have both of them. You can combine different filtering routes and save them as a dynamic rule that is always up-to-date. 
 ## How files are grouped
 
 Rufin reads the tags of Local, WebDAV and SMB files itself. Servers keep their own grouping.
@@ -38,10 +39,9 @@ Rufin reads the tags of Local, WebDAV and SMB files itself. Servers keep their o
   album's.
 - **Sorting:** names sort without a leading article such as "The". **Use sort tags** sorts by
   `ARTISTSORT`, `ALBUMARTISTSORT`, `ALBUMSORT` and `TITLESORT` instead.
-
+  
 **Split featured artists**, **Group albums by folder** and **Use sort tags** are under
 **Preferences → Advanced → Library**.
-
 ## Favorites and ratings
 
 [What Rufin keeps](/docs/sources#what-rufin-keeps) shows where each source's favorites and

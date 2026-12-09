@@ -11,15 +11,14 @@ seconds, and it checks everything again every hour while Local is the selected s
 On Android, a change shows up when Android reports it, and at the hourly check.
 
 - **Mounted network folders:** an NFS, SMB or sshfs mount only reports changes made from this
-  computer. Changes made elsewhere show up at the hourly check. Add the share as an
-  [SMB](/docs/sources/smb) source to see them sooner.
+  computer. Changes made elsewhere show up at the hourly check. 
 - **Many folders on Linux:** watching takes one inotify watch per folder. When the system
   limit is reached, the folders left over show **Changes Found Hourly** under **Preferences →
-  Library → Local**, and their changes show up at the hourly check. Raise the limit, for example with
+  Library → Local**, and their changes show up at the hourly check. Raise the limit with
   `sudo sysctl fs.inotify.max_user_watches=524288`, and keep it in `/etc/sysctl.d/`.
-- **Unplugged drives:** a folder that's gone keeps its tracks. **Locate Folder**, under
-  **Preferences → Library → Local**, points Rufin to where it is now. On Android, an ejected
-  SD card's folder comes back by itself when the card does.
+- **Unplugged drives:** a folder that's gone keeps its tracks. Another case this can occur is for sandboxed packages like Flatpak and Android. **Locate Folder**, under
+  **Preferences → Library → Local**, tries to resolve the folder again. On Android, an ejected
+  SD card's folder comes back by itself when the card does. In either case, there is a 60-days grace period until Rufin accepts that tracks are gone. 
 - **Folders with the same name:** the Folders page shows where each one is, such as
   **SD card/Music**, instead of its name.
 

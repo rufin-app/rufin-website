@@ -1,7 +1,13 @@
 # Themes
 
-Rufin ignores your desktop's GTK theme. A GTK 4 theme forced with `GTK_THEME` still applies, as
-does `~/.config/gtk-4.0/gtk.css` outside the Flatpak.
+Like other libadwaita apps, Rufin draws its own widgets instead of using the GTK theme your
+desktop picks. In **Preferences → Theme**, the **System** theme follows your light or dark
+preference and high contrast, and an accent left on **System** follows your accent color.
+
+A GTK 4 theme forced with `GTK_THEME` styles the standard widgets under Rufin's colors. The
+Flatpak finds only themes inside its sandbox. Rufin also reads `gtk-4.0/gtk.css` from
+`~/.config`, or `~/.var/app/app.rufin.rufin/config` in the Flatpak. Colors it sets give way to a
+theme or accent you pick.
 
 ## Your own themes
 
@@ -45,5 +51,5 @@ shows below the tiles. On Android, **Import theme** in the top bar copies a file
 - **`accents`:** optional. `color` is for buttons and highlights, `foreground` for text on
   them. The first is the default.
 
-The file name identifies the theme, so renaming it loses your selection. To ship a theme with
+The file name identifies the theme, so renaming it loses your selection. To add a theme with
 Rufin, add it to `resources/themes` in a pull request. See [Contributing](/docs/contributing).

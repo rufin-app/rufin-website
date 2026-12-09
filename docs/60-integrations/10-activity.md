@@ -23,8 +23,7 @@ scrobbled.
 
 Songs of 30 seconds or less never scrobble, and radio songs scrobble only when the station
 sends an artist. Self-hosted servers such as Koito or Maloja work alongside Last.fm, Libre.fm
-and ListenBrainz. If Libre.fm's sign-in page doesn't load, Libre.fm is blocking your IP range
-or VPN.
+and ListenBrainz. 
 
 Your media servers see what you play from them. If a server also scrobbles to Last.fm or
 ListenBrainz, connect that account in only one place, or each play counts twice.

@@ -1,6 +1,3 @@
-# System
-
-While music plays, Rufin keeps the system awake.
 
 ## Tray
 
@@ -13,8 +10,7 @@ On Android, **Keep running in the background**, under **Settings → General**, 
 
 ## Saved passwords
 
-Server passwords, tokens and scrobbling keys go in the system keyring: the Secret Service
-(GNOME Keyring, KWallet) on Linux, Credential Manager on Windows, the Keychain on macOS and the
+Server passwords, tokens and scrobbling keys go in the system keyring: the Secret Service on Linux, Credential Manager on Windows, the Keychain on macOS and the
 Android Keystore.
 
 **Preferences → Advanced → Secret storage** can switch to **Legacy**, a `secrets.json` file
@@ -23,9 +19,8 @@ signs you out of everything.
 
 ## Opening files
 
-On Linux, Rufin opens audio files, M3U, PLS and XSPF playlists and `rufin://` links, so it
-can be your default player. On Windows and macOS it opens `rufin://` links, which are
-[room](/docs/devices/rooms) invites. To open files from a terminal, see
+On dekstop, Rufin opens audio files, M3U, PLS and XSPF playlists and `rufin://` links, so it
+can be your default player. To open files from a terminal, see
 [Automation](/docs/integrations/automation#opening-files).
 
 ## Android Auto

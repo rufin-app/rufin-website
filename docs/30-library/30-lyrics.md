@@ -36,7 +36,7 @@ translations and romanizations.
 
 Translations come from TTML files, OpenSubsonic servers and NetEase. Rufin romanizes
 Japanese, Korean, Chinese, Cyrillic, Greek, Armenian and Georgian lyrics that have no
-romanization of their own. Japanese needs a one-time download.
+romanization of their own. There is also an in-app offline Furigana analyzer that needs a one-time automatic download for its dictionary. 
 
 ## Saving
 
