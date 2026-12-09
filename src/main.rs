@@ -44,16 +44,18 @@ const SCREENSHOTS: &[(&str, &str)] = &[
     ("artist_detail", "Artist details"),
     ("artists", "Artists"),
     ("compact_sidebar", "Compact sidebar"),
+    ("radio", "Radio"),
     ("fullscreen_player", "Fullscreen player"),
+    ("custom_theme", "Custom theme"),
     ("smart_playlists", "Smart playlists"),
     ("playlist_settings", "Playlist settings"),
     ("edit_metadata", "Metadata editor"),
     ("edit_metadata_lookup", "Metadata lookup"),
+    ("edit_metadata_artwork", "Artwork editor"),
     ("edit_metadata_lyrics", "Lyrics editor"),
+    ("settings", "Preferences"),
+    ("auto_dj", "Auto DJ"),
     ("equalizer_settings", "Equalizer"),
-    ("customize_display", "Customize display"),
-    ("reorder_sidebar", "Rearrangeable layout"),
-    ("integrations", "Integrations"),
 ];
 
 fn about() -> String {

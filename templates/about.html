@@ -34,171 +34,210 @@
 				</div>
 			</section>
 
-			<!-- ================= Sources ================= -->
-			<section class="about-section">
-				<h2>Sources</h2>
-				<div class="table-wrap">
-					<table id="sources">
-						<thead>
-							<tr>
-								<th>Source</th>
-								<th>Favorites, ratings and playlists</th>
-								<th>Metadata editing</th>
-								<th>Also</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr>
-								<th scope="row">Local folders</th>
-								<td>Kept by Rufin</td>
-								<td>Written to the files</td>
-								<td>Folders are watched for changes</td>
-							</tr>
-							<tr>
-								<th scope="row">WebDAV / Nextcloud</th>
-								<td>Kept by Rufin</td>
-								<td>Written to the files</td>
-								<td>No mount needed</td>
-							</tr>
-							<tr>
-								<th scope="row">SMB / Samba</th>
-								<td>Kept by Rufin</td>
-								<td>Written to the files</td>
-								<td>No mount needed, share discovery</td>
-							</tr>
-							<tr>
-								<th scope="row"><img src="/static/services/jellyfin.svg" alt="" />Jellyfin</th>
-								<td>On the server</td>
-								<td>Over the server API</td>
-								<td>Instant Mix, live library updates</td>
-							</tr>
-							<tr>
-								<th scope="row"><img src="/static/services/emby.svg" alt="" />Emby</th>
-								<td>On the server; ratings kept by Rufin</td>
-								<td>Over the server API</td>
-								<td>Instant Mix, live library updates</td>
-							</tr>
-							<tr>
-								<th scope="row">
-									<img src="/static/services/navidrome.svg" alt="" />Navidrome /
-									<img class="invert" src="/static/services/opensubsonic.svg" alt="" />OpenSubsonic
-								</th>
-								<td>On the server</td>
-								<td>Through matched local files</td>
-								<td>Radio, public share links</td>
-							</tr>
-							<tr>
-								<th scope="row"><img src="/static/services/plex.svg" alt="" />Plex</th>
-								<td>On the server; favorites kept by Rufin</td>
-								<td>Over the server API</td>
-								<td>Recommendations, Plex Companion, Home profiles</td>
-							</tr>
-						</tbody>
-					</table>
-				</div>
-				<p class="note">
-					Downloaded tracks, and tracks of a server matched to local folders, play from disk
-					while activity still goes to the server. You can also configure a local and public
-					address for a server.
-				</p>
-			</section>
-
-			<!-- ================= Features ================= -->
+			<!-- ================= Features: each card opens its docs page ================= -->
 			<section class="about-section">
 				<h2>Features</h2>
-				<div class="features">
-					<article class="card">
-						<h3>Playback</h3>
-						<ul>
-							<li><strong>Recommendations:</strong> configurable recommendation engine powered by ListenBrainz for queue and track radios</li>
-							<li><strong>Queue:</strong> Auto DJ keeps it filled with recommendations, skips unavailable tracks automatically, sleep timer</li>
-							<li><strong>Transitions:</strong> true gapless playback or equal-power crossfade, with an optional fade on play/pause</li>
-							<li><strong>Loudness:</strong> ReplayGain and EBU R128 normalization with true-peak analysis; results can be written to tags</li>
-							<li><strong>Sound:</strong> graphic (10, 18 or 31 bands) and parametric equalizer with saved presets per device and AutoEQ/APO import, crossfeed, playback speed and pitch</li>
-							<li><strong>Radio:</strong> select a configured radio station or add one yourself; artwork and lyrics are resolved best-effort, with synced lyrics for <a href="https://listen.moe/">LISTEN.moe</a></li>
-							<li><strong>Output:</strong> audio device selection, multichannel output and Dolby/DTS bitstream passthrough, casting to UPnP and Chromecast</li>
-							<li>
-								<strong>Formats:</strong> broad codec support and CUE sheets as separate playable tracks
-								<details>
-									<summary>Supported formats</summary>
-									<p>
-										AAC and ALAC (including M4A/MP4), AIFF and WAV, APE, FLAC, TTA and
-										WavPack, MP1/MP2/MP3 and Musepack, Ogg Vorbis/Opus/Speex, MKA and
-										audio-only WebM, WMA/ASF, DSD, tracker modules such as
-										MOD/XM/IT/S3M/MPTM, and emulated game music such as NSF/VGM.
-									</p>
-								</details>
-							</li>
+				<div class="feature-grid">
+					<a class="card" href="/docs/sources">
+						<h3>Sources<span aria-hidden="true">→</span></h3>
+						<p>Where your library comes from: folders, a WebDAV or SMB share, or a music server</p>
+						<ul class="keywords">
+							<li>Local folders</li><li>WebDAV</li><li>SMB</li><li>Jellyfin</li><li>Emby</li><li>Plex</li><li>Navidrome</li><li>OpenSubsonic</li><li>Radio</li>
 						</ul>
-					</article>
-
-					<article class="card">
-						<h3>Rufin Connect</h3>
-						<ul>
-							<li>Syncs sources, credentials, playlists, favorites, pins, preferences and listening history between your devices; queues, downloads and local paths stay per device</li>
-							<li>Continue playback where another device left off, or control what another device is playing</li>
-							<li>Stream your local music library to another device</li>
-							<li>Devices pair with emoji verification (like Matrix); connections between them are end-to-end encrypted (<a href="https://www.iroh.computer/">Iroh</a>) and go directly where possible, and a relay you choose helps devices find each other; an encrypted sync folder (local, WebDAV or SMB) covers devices that are never online together</li>
+					</a>
+					<a class="card" href="/docs/playback/sound">
+						<h3>Playback<span aria-hidden="true">→</span></h3>
+						<p>Gapless and crossfade transitions, EBU-R128 loudness normalization and equalizer up to 31 bands, built-in recommendation engine that uses ListenBrainz or offline fallback</p>
+						<ul class="keywords">
+							<li>Gapless</li><li>Crossfade</li><li>ReplayGain</li><li>EBU R128</li><li>Equalizer</li><li>AutoEQ</li><li>Auto DJ</li><li>Casting</li>
 						</ul>
-					</article>
-
-					<article class="card">
-						<h3>Rooms</h3>
-						<ul>
-							<li>Listen together: create a room and share its invite link; everyone hears the same queue in step, each on their own device</li>
-							<li>Everyone can play, pause, seek, skip, add and reorder songs; the host ends the room, and leaving gives you your own queue back</li>
-							<li>Each listener plays their own copy of a song, from whichever source they have it in; a song someone doesn't have sits out for them</li>
-							<li>No account: every room has a new identity, its invite stops working when the room ends, and a listener whose connection drops is brought back automatically</li>
-							<li>Connections between devices are end-to-end encrypted (<a href="https://www.iroh.computer/">Iroh</a>) and go directly where possible; a relay the host chooses helps devices find each other, and a room carries only its queue and timing, never music</li>
+					</a>
+					<a class="card" href="/docs/playback/bit-perfect">
+						<h3>Bit-perfect<span aria-hidden="true">→</span></h3>
+						<p>Hands each song to your DAC exactly as the file decodes and does its best to verify it</p>
+						<ul class="keywords">
+							<li>Linux</li><li>Windows</li><li>macOS</li><li>Android USB DACs</li><li>Dolby and DTS</li>
 						</ul>
-					</article>
-
-					<article class="card">
-						<h3>Integrations</h3>
-						<ul>
-							<li><strong>Scrobbling:</strong> Last.fm, Libre.fm, ListenBrainz, and self-hosted servers with offline storage and automatic retries; Discord Rich Presence</li>
-							<li><strong>System:</strong> media controls (MPRIS with lyrics on Linux), tray icon, running in the background; credentials are kept in the system keyring</li>
-							<li><strong>Private mode:</strong> temporarily pauses external activity</li>
-							<li>
-								<strong>Controller:</strong> control playback, browse the library, manage sources and playlists from a browser or the HTTP API, with token authentication; playback stays on the device running Rufin. It also runs without the desktop interface:
-								<pre><code>export RUFIN_API_TOKEN="your_token"
-rufin --headless --listen</code></pre>
-							</li>
+					</a>
+					<a class="card" href="/docs/library/videos">
+						<h3>Videos<span aria-hidden="true">→</span></h3>
+						<p>A track can be paired with a video so you can switch to video at will</p>
+						<ul class="keywords">
+							<li>Pairing</li><li>Subtitles</li><li>Jellyfin</li><li>Emby</li><li>Plex</li><li>Picture-in-picture</li>
 						</ul>
-					</article>
-
-					<article class="card">
-						<h3>Library</h3>
-						<ul>
-							<li><strong>Browsing:</strong> a customizable Home, Folders, Genres, Moods, History and pins; details pages for tracks, albums and artists</li>
-							<li><strong>Search:</strong> search within a route or globally, optionally matching songs by their lyrics</li>
-							<li><strong>Playlists:</strong> mix tracks from different sources, organize playlists in folders, import and export M3U, PLS and XSPF</li>
-							<li><strong>Smart playlists:</strong> rules on metadata, mood/BPM and play/skip history, with custom sorting and limits</li>
-							<li><strong>Recommendations:</strong> track, album, artist, playlist and genre radios from the server or a local fallback</li>
-							<li><strong>Downloads:</strong> manual or through automatic rules, with optional transcoding; downloaded music stays playable offline</li>
-							<li><strong>Metadata:</strong> tag and artwork editor with batch editing, MusicBrainz and AcoustID lookup with on-device fingerprinting; missing artwork and lyrics are fetched automatically</li>
-							<li><strong>Lyrics:</strong> synced and word-by-word lyrics with karaoke mode, Furigana/Romaji, translations, online search, editable text and offset; saved as embedded tags or <code>.lrc</code> files</li>
-							<li><strong>Activity:</strong> favorites, ratings and listening history; a listening overview you can export as an image, and history as Last.fm/ListenBrainz compatible <code>.csv</code></li>
-							<li><strong>Sharing:</strong> share server links of your tracks, or share the song or selected lyrics as an elegant card for social media on Android</li>
-							<li><strong>Backups:</strong> granular import/export including credentials; scheduled and password-protected backups</li>
-							<li><strong>Files:</strong> open audio files and playlists as the default player, from the CLI with <code>rufin track.mp4</code>, or by dragging them into the window</li>
+					</a>
+					<a class="card" href="/docs/library">
+						<h3>Library<span aria-hidden="true">→</span></h3>
+						<p>A customizable Home, Folders, Genres and Moods, smart playlists and recommended mixes</p>
+						<ul class="keywords">
+							<li>Home</li><li>Folders</li><li>Smart playlists</li><li>Mixes</li><li>Saved filters</li><li>Downloads</li><li>Backups</li>
 						</ul>
-					</article>
-
-					<article class="card">
-						<h3>Interface</h3>
-						<ul>
-							<li><strong>Desktop:</strong> adaptive layout with an extra mini player, fullscreen player with visualizer and lyrics, themes including custom ones, and an extensive keyboard shortcuts catalog</li>
-							<li><strong>Android:</strong> built with Jetpack Compose and reliable in layouts beyond the regular vertical screen: landscape mode, foldables, tablets and TVs</li>
+					</a>
+					<a class="card" href="/docs/library/metadata">
+						<h3>Metadata and lyrics<span aria-hidden="true">→</span></h3>
+						<p>In-app lyrics, metadata and artwork searching and editing</p>
+						<ul class="keywords">
+							<li>Tag editor</li><li>MusicBrainz</li><li>AcoustID</li><li>LRC</li><li>TTML</li><li>Romanization</li><li>Timing editor</li>
 						</ul>
-					</article>
+					</a>
+					<a class="card" href="/docs/devices/connect">
+						<h3>Devices<span aria-hidden="true">→</span></h3>
+						<p>Rufin Connect syncs your devices and moves playback between them. Rooms let you listen together and chat with friends</p>
+						<ul class="keywords">
+							<li>Rufin Connect</li><li>Rooms</li><li>Chat</li><li>End-to-end encrypted</li><li>No account</li>
+						</ul>
+					</a>
+					<a class="card" href="/docs/devices/web-ui">
+						<h3>Control<span aria-hidden="true">→</span></h3>
+						<p>Rufin can run headless, be scripted, or be controlled from its Web UI</p>
+						<ul class="keywords">
+							<li>Web UI</li><li>HTTP API</li><li>Headless</li><li>CLI</li><li>Media controls</li><li>Android Auto</li><li>Scrobbling</li>
+						</ul>
+					</a>
+					<a class="card" href="/docs/customization/interface">
+						<h3>Interface<span aria-hidden="true">→</span></h3>
+						<p>Deep customization for its appearance and behavior, on desktop and Android</p>
+						<ul class="keywords">
+							<li>Themes</li><li>Mini player</li><li>Fullscreen player</li><li>Command center</li><li>Shortcuts</li><li>Tablets</li><li>TV</li>
+						</ul>
+					</a>
 				</div>
+			</section>
+
+			<!-- ================= In depth ================= -->
+			<section class="about-section">
+				<h2>In depth</h2>
+
+				<article class="card deep" id="bit-perfect">
+					<div class="deep-text">
+						<h3>Bit-perfect playback</h3>
+						<p>
+							Bit-perfect playback hands each song to your DAC exactly as the file decodes. To
+							do that, Rufin takes the output for itself. Since this makes the output usable
+							only by Rufin, it is not meant to be an always-on preference.
+						</p>
+						<p>
+							Rufin does its best to verify it. The first time, it checks the output with a
+							two-second test tone. After that, it compares what each song decodes to with
+							what it hands the output, and next to the switch it says what reaches the
+							output for the song that's playing.
+						</p>
+						<a class="more" href="/docs/playback/bit-perfect">Bit-perfect playback in the docs →</a>
+					</div>
+					<div class="deep-figures">
+						<div class="figure">
+							<div class="signal-path">
+								<span>File</span><i aria-hidden="true">→</i><span>Decoder</span><i aria-hidden="true">→</i><span class="bypassed">System mixer</span><i aria-hidden="true">→</i><span class="dac">Your DAC</span>
+							</div>
+							<div class="labels">
+								<span class="label label-bit-perfect">Bit-perfect</span>
+								<span class="label label-exclusive">Exclusive</span>
+								<span class="label label-altered">Altered · Resampled</span>
+							</div>
+							<p class="caption">
+								<strong>Bit-perfect:</strong> every decoded sample arrives unchanged.
+								<strong>Exclusive:</strong> Rufin has the output to itself, but the song decodes to
+								floating point, as most lossy formats do.
+								<strong>Altered</strong>, followed by what changed: Resampled, Mixed to fewer
+								channels, or Shortened to fewer bits.
+							</p>
+						</div>
+						<div class="figure table-wrap">
+							<table>
+								<thead>
+									<tr><th>System</th><th>How Rufin holds the output</th><th>What Rufin reads back</th></tr>
+								</thead>
+								<tbody>
+									<tr><th scope="row">Linux</th><td>Asks PipeWire or PulseAudio to step aside, then opens the sound card directly</td><td>The rate and format the kernel set on the hardware</td></tr>
+									<tr><th scope="row">Windows</th><td>Exclusive mode</td><td>That the output is Rufin's alone, not what the hardware runs at</td></tr>
+									<tr><th scope="row">macOS</th><td>Hog mode, setting the device's rate and bit depth for each song</td><td>That it's Rufin's alone, and the rate and format the device runs at</td></tr>
+									<tr><th scope="row">Android</th><td>Its own USB audio driver; Android's mixer never sees the audio</td><td>The rate, where the device reports it</td></tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</article>
+
+				<article class="card deep" id="videos">
+					<div class="deep-text">
+						<h3>Videos</h3>
+						<p>
+							Rufin has an in-app video player. A track can be paired with a video, so you can
+							switch to the video at will, while the track keeps its tags, lyrics, plays and
+							ratings.
+						</p>
+						<p>
+							Lyrics can be shown as a subtitle, including karaoke, and a video's own text
+							subtitles work like lyrics, with translations and romanization. On Android, it
+							also supports Picture-in-Picture mode.
+						</p>
+						<a class="more" href="/docs/library/videos">Videos in the docs →</a>
+					</div>
+					<div class="deep-figures">
+						<div class="figure">
+							<div class="pairing">
+								<div class="file"><code>01 - Song.flac</code><small>the track</small></div>
+								<div class="file"><code>01 - Song (Official Video).mp4</code><small>pairs by name</small></div>
+								<div class="joins" aria-hidden="true">↓</div>
+								<div class="result">You can switch to the video from the track, and the track keeps its tags, lyrics, plays and ratings.</div>
+							</div>
+							<p class="caption">Pairs made by hand can cross sources, and they sync over Rufin Connect.</p>
+						</div>
+						<div class="figure table-wrap">
+							<table>
+								<thead>
+									<tr><th>Source</th><th>Videos</th></tr>
+								</thead>
+								<tbody>
+									<tr><th scope="row">Folders, WebDAV, SMB</th><td>Videos in a folder Rufin scans</td></tr>
+									<tr><th scope="row">Jellyfin, Emby</th><td>Libraries of the Music Videos type</td></tr>
+									<tr><th scope="row">Plex</th><td>A track's music video extra becomes its paired video</td></tr>
+									<tr><th scope="row">Navidrome, OpenSubsonic</th><td>No videos</td></tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</article>
+
+				<article class="card deep" id="devices">
+					<div class="deep-text">
+						<h3>Rufin Connect and Rooms</h3>
+						<p>
+							Rufin Connect syncs your devices and moves playback between them. Rooms let you
+							listen together and chat with friends, and try to resolve the same track for
+							each listener. Neither needs an account or a server.
+						</p>
+						<p>
+							Devices on different networks meet through a relay: the Iroh project's public
+							relays, or your own. A relay sees which devices connect and from where, never
+							what they send.
+						</p>
+						<a class="more" href="/docs/devices/connect">Rufin Connect →</a>
+						<a class="more" href="/docs/devices/rooms">Rooms →</a>
+					</div>
+					<div class="deep-figures">
+						<div class="figure table-wrap">
+							<table>
+								<thead>
+									<tr><th></th><th>Rufin Connect</th><th>Rooms</th></tr>
+								</thead>
+								<tbody>
+									<tr><th scope="row">Between</th><td>Your own devices, paired into one profile</td><td>Up to 16 listeners, invited with a link</td></tr>
+									<tr><th scope="row">Shares</th><td>Sources with their logins, playlists, favorites and ratings, listening history</td><td>Your name and avatar, your chat messages and which of the room's songs you can play. It never carries audio</td></tr>
+									<tr><th scope="row">Stays yours</th><td>The queue, downloads and local folders are kept per device</td><td>Volume, output and equalizer stay yours</td></tr>
+									<tr><th scope="row">Playback</th><td>Continue playback where another device left off, or play its local folders as a read-only source</td><td>Rufin tries to resolve the same track for each listener. A song you don't have plays on without you, and one nobody has is skipped</td></tr>
+									<tr><th scope="row">Also</th><td>A sync folder carries changes between devices that are rarely online together</td><td>Your own queue comes back, paused, when you leave</td></tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</article>
 			</section>
 
 			<!-- ================= Screenshots ================= -->
-			<section class="about-section">
+			<section class="about-section" id="screenshots">
 				<h2>Screenshots</h2>
-				<div id="screenshots">
+				<div class="screenshots">
 					{{ screenshots }}
 				</div>
 			</section>
