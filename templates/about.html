@@ -40,16 +40,16 @@
 				<div class="feature-grid">
 					<a class="card" href="/docs/sources">
 						<h3>Sources<span aria-hidden="true">→</span></h3>
-						<p>Where your library comes from: folders, a WebDAV or SMB share, or a music server</p>
+						<p>Where your library comes from: folders, a WebDAV or SMB share, music server, radio, or HTTP/HTTPS streams in a playlist</p>
 						<ul class="keywords">
 							<li>Local folders</li><li>WebDAV</li><li>SMB</li><li>Jellyfin</li><li>Emby</li><li>Plex</li><li>Navidrome</li><li>OpenSubsonic</li><li>Radio</li>
 						</ul>
 					</a>
 					<a class="card" href="/docs/playback/sound">
 						<h3>Playback<span aria-hidden="true">→</span></h3>
-						<p>Gapless and crossfade transitions, EBU-R128 loudness normalization and equalizer up to 31 bands, built-in recommendation engine that uses ListenBrainz or offline fallback</p>
+						<p>Careful transitions, loudness analyzer, an equalizer up to 31 bands, ListenBrainz/offline-powered recommendation engine </p>
 						<ul class="keywords">
-							<li>Gapless</li><li>Crossfade</li><li>ReplayGain</li><li>EBU R128</li><li>Equalizer</li><li>AutoEQ</li><li>Auto DJ</li><li>Casting</li>
+							<li>Gapless</li><li>Crossfade</li><li>EBU R128</li><li>Equalizer</li><li>AutoEQ</li><li>Casting</li>
 						</ul>
 					</a>
 					<a class="card" href="/docs/playback/bit-perfect">
@@ -70,21 +70,21 @@
 						<h3>Library<span aria-hidden="true">→</span></h3>
 						<p>A customizable Home, Folders, Genres and Moods, smart playlists and recommended mixes</p>
 						<ul class="keywords">
-							<li>Home</li><li>Folders</li><li>Smart playlists</li><li>Mixes</li><li>Saved filters</li><li>Downloads</li><li>Backups</li>
+							<li>Folders</li><li>Smart playlists</li><li>Mixes</li><li>Saved filters</li><li>Downloads</li><li>Backups</li>
 						</ul>
 					</a>
 					<a class="card" href="/docs/library/metadata">
 						<h3>Metadata and lyrics<span aria-hidden="true">→</span></h3>
 						<p>In-app lyrics, metadata and artwork searching and editing</p>
 						<ul class="keywords">
-							<li>Tag editor</li><li>MusicBrainz</li><li>AcoustID</li><li>LRC</li><li>TTML</li><li>Romanization</li><li>Timing editor</li>
+							<li>Tag editor</li><li>AcoustID</li><li>LRC</li><li>TTML</li><li>Romanization</li><li>Furigana analyzer</li><li>Timing editor</li>
 						</ul>
 					</a>
 					<a class="card" href="/docs/devices/connect">
 						<h3>Devices<span aria-hidden="true">→</span></h3>
 						<p>Rufin Connect syncs your devices and moves playback between them. Rooms let you listen together and chat with friends</p>
 						<ul class="keywords">
-							<li>Rufin Connect</li><li>Rooms</li><li>Chat</li><li>End-to-end encrypted</li><li>No account</li>
+							<li>Rufin Connect</li><li>Rooms</li><li>End-to-end encrypted</li><li>No account</li>
 						</ul>
 					</a>
 					<a class="card" href="/docs/devices/web-ui">
@@ -98,7 +98,7 @@
 						<h3>Interface<span aria-hidden="true">→</span></h3>
 						<p>Deep customization for its appearance and behavior, on desktop and Android</p>
 						<ul class="keywords">
-							<li>Themes</li><li>Mini player</li><li>Fullscreen player</li><li>Command center</li><li>Shortcuts</li><li>Tablets</li><li>TV</li>
+							<li>Native</li><li>Themes</li><li>Keyboard-drivable</li><li>Foldable</li><li>Tablet</li><li>TV</li>
 						</ul>
 					</a>
 				</div>
@@ -113,11 +113,12 @@
 						<h3>Bit-perfect playback</h3>
 						<p>
 							Bit-perfect playback hands each song to your DAC exactly as the file decodes. To
-							do that, Rufin takes the output for itself. Since this makes the output usable
-							only by Rufin, it is not meant to be an always-on preference.
+							do that, Rufin takes the output for itself, and selected output device will be unavailable 
+							on software level to anything else. On desktop, you will only be able to change the volume level
+							through Rufin or directly from the hardware. For these reasons, is not meant to be an always-on preference.
 						</p>
 						<p>
-							Rufin does its best to verify it. The first time, it checks the output with a
+							Rufin tries to verify the playing output and puts a label. The first time, it checks the output with a
 							two-second test tone. After that, it compares what each song decodes to with
 							what it hands the output, and next to the switch it says what reaches the
 							output for the song that's playing.
@@ -125,10 +126,6 @@
 						<a class="more" href="/docs/playback/bit-perfect">Bit-perfect playback in the docs →</a>
 					</div>
 					<div class="deep-figures">
-						<div class="figure">
-							<div class="signal-path">
-								<span>File</span><i aria-hidden="true">→</i><span>Decoder</span><i aria-hidden="true">→</i><span class="bypassed">System mixer</span><i aria-hidden="true">→</i><span class="dac">Your DAC</span>
-							</div>
 							<div class="labels">
 								<span class="label label-bit-perfect">Bit-perfect</span>
 								<span class="label label-exclusive">Exclusive</span>
@@ -136,8 +133,10 @@
 							</div>
 							<p class="caption">
 								<strong>Bit-perfect:</strong> every decoded sample arrives unchanged.
+								
 								<strong>Exclusive:</strong> Rufin has the output to itself, but the song decodes to
 								floating point, as most lossy formats do.
+								
 								<strong>Altered</strong>, followed by what changed: Resampled, Mixed to fewer
 								channels, or Shortened to fewer bits.
 							</p>
@@ -145,7 +144,7 @@
 						<div class="figure table-wrap">
 							<table>
 								<thead>
-									<tr><th>System</th><th>How Rufin holds the output</th><th>What Rufin reads back</th></tr>
+									<tr><th>OS</th><th>What Rufin does</th><th>What Rufin verifies</th></tr>
 								</thead>
 								<tbody>
 									<tr><th scope="row">Linux</th><td>Asks PipeWire or PulseAudio to step aside, then opens the sound card directly</td><td>The rate and format the kernel set on the hardware</td></tr>
