@@ -86,6 +86,22 @@ sudo emaint sync -r karioverlay</code></pre>
 						<p>Finally, emerge the package:</p>
 						<pre><code>emerge -av media-sound/rufin</code></pre>
 					</article>
+
+					<article class="card card-nightly">
+						<h3>Nightly <span class="unstable">(Unstable)</span></h3>
+						<p class="note">
+							Built from <code>master</code> every day, to get the latest changes first and help
+							test them. It uses a different application ID, so it is a separate app from the
+							stable one.
+						</p>
+						<p>Flatpak. It updates automatically like your other flatpaks:</p>
+						<pre><code>flatpak install --user https://nightly.rufin.app/app.rufin.rufin.Nightly.flatpakref</code></pre>
+						<p>Arch Linux (AUR):</p>
+						<pre><code>yay -S rufin-nightly-bin</code></pre>
+						<p>Nix:</p>
+						<pre><code>nix run github:rufin-app/rufin-nightly
+nix profile install github:rufin-app/rufin-nightly</code></pre>
+					</article>
 				</div>
 			</section>
 
@@ -101,6 +117,16 @@ sudo emaint sync -r karioverlay</code></pre>
 						install available updates when it starts, or click <strong>Update</strong> in
 						Version History on the latest release.
 					</p>
+				</article>
+				<article class="card card-nightly">
+					<h3>Nightly <span class="unstable">(Unstable)</span></h3>
+					<p class="note">
+						Built from <code>master</code> every day, to get the latest changes first and help
+						test them. It uses a different application ID, so it is a separate app from the
+						stable one.
+					</p>
+					<p>Download the installer from the Nightly releases. It updates the same way the release does.</p>
+					<a class="button button-secondary" href="https://github.com/rufin-app/rufin-nightly/releases/latest">Download Nightly for Windows</a>
 				</article>
 			</section>
 
@@ -126,6 +152,17 @@ sudo emaint sync -r karioverlay</code></pre>
 						<a class="button button-secondary" href="https://github.com/rufin-app/rufin/releases/latest">Download .dmg</a>
 					</article>
 				</div>
+				<article class="card card-nightly">
+					<h3>Nightly <span class="unstable">(Unstable)</span></h3>
+					<p class="note">
+						Built from <code>master</code> every day, to get the latest changes first and help
+						test them. It uses a different application ID, so it is a separate app from the
+						stable one.
+					</p>
+					<p>Homebrew Cask, for Apple Silicon:</p>
+					<pre><code>brew install --cask screwys/tap/rufin@nightly
+xattr -dr com.apple.quarantine "/Applications/Rufin.Nightly.app"</code></pre>
+				</article>
 			</section>
 
 			<!-- ================= Android ================= -->
@@ -138,9 +175,20 @@ sudo emaint sync -r karioverlay</code></pre>
 						<a href="https://obtainium.imranr.dev/">Obtainium</a>.
 						Open the button below on your phone, or add the repository URL in Obtainium yourself.
 					</p>
-					<a class="button button-primary" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22app.rufin.rufin%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Frufin-app%2Frufin%22%2C%22author%22%3A%22screwys%22%2C%22name%22%3A%22Rufin%22%7D">Get it on Obtainium</a>
+					<a class="button button-primary" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22app.rufin.rufin%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Frufin-app%2Frufin%22%2C%22author%22%3A%22screwy%22%2C%22name%22%3A%22Rufin%22%7D">Get it on Obtainium</a>
 					<pre><code>https://github.com/rufin-app/rufin</code></pre>
 					<p class="note">Requires Android 7.0 or newer.</p>
+				</article>
+				<article class="card card-nightly">
+					<h3>Nightly <span class="unstable">(Unstable)</span></h3>
+					<p class="note">
+						Built from <code>master</code> every day, to get the latest changes first and help
+						test them. It uses a different application ID, so it is a separate app from the
+						stable one.
+					</p>
+					<p>Open the button below on your phone, or add the repository URL in Obtainium yourself.</p>
+					<a class="button button-secondary" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22app.rufin.rufin.Nightly%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Frufin-app%2Frufin-nightly%22%2C%22author%22%3A%22screwy%22%2C%22name%22%3A%22Rufin%20%28Nightly%29%22%7D">Get Nightly on Obtainium</a>
+					<pre><code>https://github.com/rufin-app/rufin-nightly</code></pre>
 				</article>
 			</section>
 

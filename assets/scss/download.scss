@@ -82,6 +82,22 @@
 	padding-bottom: 0.5rem;
 }
 
+// The Nightly build of a platform, under its stable options
+.card-nightly {
+	margin-top: 1.25rem;
+	border-style: dashed;
+
+	.unstable {
+		color: $muted;
+		font-weight: 400;
+	}
+
+	// The list already spaces its cards
+	.card-list & {
+		margin-top: 0;
+	}
+}
+
 .hint {
 	display: block;
 	margin: -0.5rem 0 0.75rem;

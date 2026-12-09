@@ -208,48 +208,10 @@
 	}
 }
 
-// What the audio passes on its way out, with the system mixer struck out
-.signal-path {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.5rem;
-	font-size: 0.95rem;
-
-	span {
-		padding: 0.4rem 0.8rem;
-		border: 1px solid $border;
-		border-radius: 8px;
-		background: rgba(255, 255, 255, 0.04);
-	}
-
-	.bypassed {
-		border-style: dashed;
-		color: $muted;
-		text-decoration: line-through;
-	}
-
-	.dac {
-		border-color: $orange;
-		color: $yellow;
-	}
-
-	i {
-		color: $muted;
-		font-style: normal;
-	}
-}
-
-// The three things the app's label can say
-.labels {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem;
-	margin-top: 1rem;
-}
-
+// What the app's label can say
 .label {
 	padding: 0.2rem 0.7rem;
+	display: inline-block;
 	border: 1px solid;
 	border-radius: 999px;
 	font-size: 0.85rem;

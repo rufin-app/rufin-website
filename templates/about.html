@@ -126,20 +126,17 @@
 						<a class="more" href="/docs/playback/bit-perfect">Bit-perfect playback in the docs →</a>
 					</div>
 					<div class="deep-figures">
-							<div class="labels">
-								<span class="label label-bit-perfect">Bit-perfect</span>
-								<span class="label label-exclusive">Exclusive</span>
-								<span class="label label-altered">Altered · Resampled</span>
-							</div>
-							<p class="caption">
-								<strong>Bit-perfect:</strong> every decoded sample arrives unchanged.
-								
-								<strong>Exclusive:</strong> Rufin has the output to itself, but the song decodes to
-								floating point, as most lossy formats do.
-								
-								<strong>Altered</strong>, followed by what changed: Resampled, Mixed to fewer
-								channels, or Shortened to fewer bits.
-							</p>
+						<div class="figure table-wrap">
+							<table>
+								<thead>
+									<tr><th>Label</th><th>What reaches the output</th></tr>
+								</thead>
+								<tbody>
+									<tr><th scope="row"><span class="label label-bit-perfect">Bit-perfect</span></th><td>Every decoded sample arrives unchanged.</td></tr>
+									<tr><th scope="row"><span class="label label-exclusive">Exclusive</span></th><td>Rufin has the output to itself, but the song decodes to floating point, as most lossy formats do.</td></tr>
+									<tr><th scope="row"><span class="label label-altered">Altered · Resampled</span></th><td>Altered, followed by what changed: Resampled, Mixed to fewer channels, or Shortened to fewer bits.</td></tr>
+								</tbody>
+							</table>
 						</div>
 						<div class="figure table-wrap">
 							<table>
