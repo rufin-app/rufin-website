@@ -72,11 +72,10 @@ brew install \
 Then build and run:
 
 ```bash
-just build
 just debug
 ```
 
-On Windows, `just build` also makes an installer, and on macOS a `.dmg`, in
+On Windows, `just build` makes an installer, and on macOS a `.dmg`, in
 `.local/artifacts/`. The first macOS build creates a local signing identity, and may ask for
 its key once: choose **Always Allow**.
 
