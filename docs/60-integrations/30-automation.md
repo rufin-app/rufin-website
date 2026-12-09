@@ -1,6 +1,11 @@
-# Command line & API
+# Automation
 
-## Opening files
+Rufin takes commands from a terminal or your desktop's shortcuts, from scripts through the
+HTTP API, and from automation apps on Android.
+
+## Command line
+
+### Opening files
 
 ```sh
 rufin song.flac album.m3u https://example.com/stream.pls
@@ -11,7 +16,7 @@ playlists are read, including playlists inside playlists, with paths relative to
 playlist. An M3U8 that is an HLS stream plays as a stream. If Rufin is already running, they
 open in it. A `rufin://` link offers to join its [room](/docs/devices/rooms).
 
-## Commands
+### Commands
 
 ```sh
 rufin toggle
@@ -57,7 +62,7 @@ Where the command is:
 - **Windows:** `rufin`, in terminals opened after installing. Uninstalling takes it off your
   `PATH` again.
 
-## Options
+### Options
 
 - **`--headless`:** runs without a window. It must come first. See
   [Web UI & headless](/docs/devices/web-ui).
@@ -68,20 +73,6 @@ Where the command is:
   format, such as `close,minimize,maximize:`.
 
 `rufin --headless --help` lists the headless options.
-
-## Debug logging
-
-Set `RUST_LOG=debug` to turn on debug logging from the start and see the log in the terminal:
-
-```sh
-flatpak run --env=RUST_LOG=debug app.rufin.rufin              # Flatpak
-RUST_LOG=debug rufin                                          # other Linux packages
-RUST_LOG=debug /Applications/Rufin.app/Contents/MacOS/rufin   # macOS
-$env:RUST_LOG = "debug"; rufin                                # Windows PowerShell
-```
-
-Any other value is read as a Rust log filter. The same log is under **Logs** and in the log
-folder, see [Troubleshooting](/docs/getting-started/troubleshooting).
 
 ## HTTP API
 
@@ -107,3 +98,25 @@ rufin api POST /api/playback/seek '{"position_ms": 30000}'
 ```
 
 Repeated wrong tokens lock an address out for a while.
+
+## Android
+
+Turn on **Let other apps control Rufin** under **Settings → Advanced**. Until then, other apps
+can't send Rufin commands.
+
+An automation app's app shortcut action then lists Rufin's playback commands, **Shuffle all**,
+what you've Saved and Home's Quick Mix entries; use it to play something specific. To send a
+command as an intent instead:
+
+| Field | Value |
+| --- | --- |
+| Action | `app.rufin.rufin.action.COMMAND` |
+| Data | `rufin-home://command/play` |
+| Package | `app.rufin.rufin`, or `app.rufin.rufin.Nightly` for nightly builds |
+| Class | `app.rufin.rufin.AutomationActivity`, as an activity |
+
+In place of `play`, the data takes `pause`, `play-pause`, `next`, `previous`, `favorite`,
+`shuffle`, `auto-dj` or `sleep-timer`. `favorite`, `shuffle` and `auto-dj` switch on and off,
+and `favorite` is for the current track. `sleep-timer` works as its
+[Quick Settings tile](/docs/integrations/home-screen#quick-settings-tiles) does. A command
+starts Rufin when it isn't running.

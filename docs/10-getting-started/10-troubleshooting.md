@@ -16,6 +16,20 @@ Rufin also saves its log here:
 | macOS | `~/Library/Caches/app.rufin.rufin/logs` |
 | Windows | `%LOCALAPPDATA%\Rufin\cache\logs` |
 
+### Debug logging
+
+Set `RUST_LOG=debug` to turn on debug logging from the start and see the log in the terminal:
+
+```sh
+flatpak run --env=RUST_LOG=debug app.rufin.rufin              # Flatpak
+RUST_LOG=debug rufin                                          # other Linux packages
+RUST_LOG=debug /Applications/Rufin.app/Contents/MacOS/rufin   # macOS
+$env:RUST_LOG = "debug"; rufin                                # Windows PowerShell
+```
+
+Any other value is read as a Rust log filter. The same log is under **Logs** and in the log
+folder.
+
 ## Backups
 
 A `.rufin-backup` file holds your settings, sources and what you've made in Rufin, but not

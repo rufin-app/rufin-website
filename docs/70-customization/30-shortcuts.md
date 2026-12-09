@@ -2,7 +2,7 @@
 
 Desktop shortcuts can't be changed. Single keys like Space, M and F work when you aren't typing
 in a field. For keys that work while Rufin isn't focused, bind
-[commands](/docs/integrations/command-line#commands) in your desktop's shortcut settings.
+[commands](/docs/integrations/automation#commands) in your desktop's shortcut settings.
 
 ## General
 

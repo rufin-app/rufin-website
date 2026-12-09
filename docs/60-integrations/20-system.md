@@ -26,7 +26,7 @@ signs you out of everything.
 On Linux, Rufin opens audio files, M3U, PLS and XSPF playlists and `rufin://` links, so it
 can be your default player. On Windows and macOS it opens `rufin://` links, which are
 [room](/docs/devices/rooms) invites. To open files from a terminal, see
-[Command line & API](/docs/integrations/command-line).
+[Automation](/docs/integrations/automation#opening-files).
 
 ## Android Auto
 
