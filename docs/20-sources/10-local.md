@@ -18,7 +18,10 @@ On Android, a change shows up when Android reports it, and at the hourly check.
   Library → Local**, and their changes show up at the hourly check. Raise the limit, for example with
   `sudo sysctl fs.inotify.max_user_watches=524288`, and keep it in `/etc/sysctl.d/`.
 - **Unplugged drives:** a folder that's gone keeps its tracks. **Locate Folder**, under
-  **Preferences → Library → Local**, points Rufin to where it is now.
+  **Preferences → Library → Local**, points Rufin to where it is now. On Android, an ejected
+  SD card's folder comes back by itself when the card does.
+- **Folders with the same name:** the Folders page shows where each one is, such as
+  **SD card/Music**, instead of its name.
 
 ## Flatpak
 
@@ -36,8 +39,8 @@ again in Rufin.
 
 ## Excluded folders and deleting
 
-A relative path in **Excluded folders** starts at each music folder. Android has excluded
-folders for WebDAV and SMB only.
+A relative path in **Excluded folders** starts at each music folder. On Android, you choose
+the folder to exclude instead of typing its path.
 
 Deleting a track deletes its file only with **Allow permanently deleting tracks** on, under
 **Preferences → Advanced**.

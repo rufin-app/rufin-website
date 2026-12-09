@@ -11,8 +11,7 @@ Rufin when you create them. Those can mix sources and sync over
 
 ## Playlist files
 
-Rufin imports and exports M3U, M3U8, PLS and XSPF. Android has no export: to write a playlist
-to a file there, link it to a new file under **Linked file** in the playlist editor.
+Rufin imports and exports M3U, M3U8, PLS and XSPF.
 
 An entry names a file by its path, and plays when the library has a file there. A path
 relative to the playlist file's folder works on any device that holds the same folders. A
