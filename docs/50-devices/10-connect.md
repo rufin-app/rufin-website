@@ -22,7 +22,8 @@ Two devices that are never on together still sync through a third device, or thr
 ## Playback and music between devices
 
 **Continue from**, in the **Controller** menu on desktop and under **Actions** on Android, shows
-when another device played more recently.
+when another device played more recently. What each device last played is also in
+[Queue history](/docs/playback/queue#queue-history).
 
 Each device's local folders show on the others as a read-only source named after that
 device, while it's online and running Rufin. It plays at this device's audio quality, and

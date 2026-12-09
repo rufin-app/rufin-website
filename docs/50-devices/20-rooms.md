@@ -4,8 +4,9 @@ A room plays from each listener's own library, with no account or server. On And
 **Rooms** is under **Actions**.
 
 A room starts with the host's queue, and shuffle, repeat and Auto DJ belong to it while it
-lasts. Your own queue comes back, paused, when you leave. A room holds up to 16 listeners
-and 3,000 songs.
+lasts. When you leave, the room's songs you have stay as your queue, paused, and the queue
+you had before is in [Queue history](/docs/playback/queue#queue-history). A room holds up to
+16 listeners and 3,000 songs.
 
 ## Listening together
 
