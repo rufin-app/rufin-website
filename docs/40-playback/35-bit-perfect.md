@@ -42,14 +42,18 @@ on it:
 - **A lossy song** (MP3, AAC, Ogg Vorbis, Opus...): stays gapless, converted to the rate already
   playing. The label says so.
 - **Dolby or DTS passed to a receiver:** starts on its own, with a short gap before and after.
+- **DSD passed as DSD or DoP** (see [DSD](#dsd)): gapless into a song at the same DSD rate. A
+  song at another DSD rate, or one that isn't DSD, switches the output as a rate change does.
 
 ## The label
 
 Next to the switch, Rufin says what reaches the output for the song that's playing:
 
-- **Bit-perfect:** every decoded sample arrives unchanged. A 16-bit song on a 24-bit DAC counts for it.
+- **Bit-perfect:** every decoded sample arrives unchanged. A 16-bit song on a 24-bit DAC counts for it,
+  and so does DSD that arrives as DSD or as DoP.
 - **Exclusive:** Rufin has the output to itself, but the song decodes to floating point, as most
   lossy formats do, and integer hardware can't take that unchanged, though it still gets the exclusive play path.
+  DSD that Rufin has to convert reads this way too.
 - **Altered**, followed by what changed: **Resampled** when the output doesn't take the song's
   rate or you left that rate out, **Mixed** to fewer channels, or **Shortened** to fewer bits.
   Rufin also gives a toast for it once per output and change.
@@ -83,6 +87,21 @@ Under **Preferences → Playback → Audio → Bit-perfect playback**, each outp
   Full mode switches them to their full set of rates, such as 44.1 kHz. Some phones then need
   the adapter replugged, and if a phone doesn't allow the switch at all, Rufin says so and stops
   offering it.
+
+## DSD
+
+A held output gets DSF and DSDIFF songs without converting them to PCM, in one of two ways:
+
+- **As DSD,** on Linux, when the sound card offers DSD, which it does for DACs the kernel knows
+  to play it. There is nothing to set, and the label reads **Bit-perfect · DSD64**.
+- **As DoP,** DSD packed into 24-bit PCM samples that a DAC with DoP support unpacks. No output
+  can tell Rufin whether the DAC does, and one that doesn't plays the packing as noise, so you
+  turn on **DSD over PCM (DoP)** in the output's settings. It shows when the output takes 24-bit
+  PCM at the rate DoP needs: 176.4 kHz for DSD64, 352.8 kHz for DSD128. This is the way on
+  Windows, macOS and Android. The label reads **Bit-perfect · DSD64 as DoP**.
+
+Where neither applies, Rufin converts the song to PCM and the label reads **Exclusive** or
+**Altered**. An output Rufin shares always gets DSD converted.
 
 ## Dolby and DTS
 
