@@ -28,10 +28,11 @@ to come from that server.
 
 ## Auto DJ and radios
 
-Auto DJ adds songs like the last one you queued yourself. With **Override server
-recommendations** off, under **Preferences → Playback → Auto DJ**, Auto DJ and radios use your
-server's own picks, such as Jellyfin's Instant Mix, first. The switch shows once you've added
-Jellyfin, Emby, Plex or a Subsonic server.
+Auto DJ adds songs like the last one you queued yourself. **Server recommendations**, under
+**Preferences → Playback → Auto DJ**, sets the share of songs that Auto DJ and radios take from
+your server's own picks, such as Jellyfin's Instant Mix; Rufin picks the rest. At 100% Auto DJ
+adds only the server's picks, fewer when the server has fewer, and picks its own only when the
+server has none. The slider shows once you've added Jellyfin, Emby, Plex or a Subsonic server.
 
 Radios ask ListenBrainz for similar artists unless **External metadata lookup** is off or
 [private mode](/docs/integrations/activity#private-mode) is on. For stations, see

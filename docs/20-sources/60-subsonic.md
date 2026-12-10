@@ -9,9 +9,11 @@ These servers can't take tag edits, so tag and lyrics edits are written to the f
 [Local File Access](/docs/sources#local-file-access). Lyrics are synced where the server
 supports the OpenSubsonic lyrics extension.
 
-Internet radio stations on the server show on the [Radio](/docs/playback/radio) page. With
-**Override server recommendations** off, under **Preferences → Playback → Auto DJ**, track,
-album, artist and playlist radios use the server's similar songs.
+Internet radio stations on the server show on the [Radio](/docs/playback/radio) page. Track,
+album, artist and playlist radios take the server's similar songs for their share of
+[**Server recommendations**](/docs/playback/queue#auto-dj-and-radios). A server with sonic
+analysis, such as Navidrome with the AudioMuse-AI plugin, picks by how songs sound for Auto DJ
+and radios from a track.
 
 ## When changes show up
 

@@ -9,9 +9,9 @@ With Plex Home, each source belongs to one profile.
 
 ## Server features
 
-Plex's Home sections, mixes included, show on Rufin's Home. With **Override server
-recommendations** off, under **Preferences → Playback → Auto DJ**, radios use Plex's similar
-tracks, albums and artist stations.
+Plex's Home sections, mixes included, show on Rufin's Home. Radios take Plex's similar tracks,
+albums and artist stations for their share of
+[**Server recommendations**](/docs/playback/queue#auto-dj-and-radios).
 
 Plex players on your network and your account show up as outputs you can
 [cast to](/docs/playback/output#casting). With **Allow permanently deleting tracks** on, under

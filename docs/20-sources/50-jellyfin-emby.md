@@ -11,8 +11,8 @@ text subtitles show as its lyrics.
 ## Server features
 
 While the server is your current source, its other apps can control Rufin like any of their
-sessions. With **Override server recommendations** off, under **Preferences → Playback → Auto
-DJ**, radios use the server's Instant Mix.
+sessions. Radios take the server's Instant Mix for their share of
+[**Server recommendations**](/docs/playback/queue#auto-dj-and-radios).
 
 With **Allow permanently deleting tracks** on, under **Preferences → Advanced**, deleting a
 track asks the server to delete it.
