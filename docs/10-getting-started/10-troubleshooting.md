@@ -35,6 +35,12 @@ folder.
 A `.rufin-backup` file holds your settings, sources and what you've made in Rufin, but not
 your music, downloads or caches. You can encrypt the backup with a password. Backups are under **Preferences → Backups**.
 
+Restored on another install or device, the playlists, favorites and play counts of local files
+find their files again when those are in the same folders. Restoring **Settings and sources**
+replaces the sources set up before it. On Android, a backup made by an older version names the files in your music
+folders in a way only the install that made it understands: update that install, let it scan
+its folders, and back up again.
+
 ### Automatic backups
 
 Automatic backups run only while Rufin is open, or soon after it next starts. Rufin keeps the 2
