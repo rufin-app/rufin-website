@@ -19,7 +19,7 @@ signs you out of everything.
 
 ## Opening files
 
-On dekstop, Rufin opens audio files, M3U, PLS and XSPF playlists and `rufin://` links, so it
+On desktop, Rufin opens audio files, M3U, PLS and XSPF playlists and `rufin://` links, so it
 can be your default player. To open files from a terminal, see
 [Automation](/docs/integrations/automation#opening-files).
 
