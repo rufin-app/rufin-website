@@ -37,9 +37,7 @@ your music, downloads or caches. You can encrypt the backup with a password. Bac
 
 Restored on another install or device, the playlists, favorites and play counts of local files
 find their files again when those are in the same folders. Restoring **Settings and sources**
-replaces the sources set up before it. On Android, a backup made by an older version names the files in your music
-folders in a way only the install that made it understands: update that install, let it scan
-its folders, and back up again.
+replaces the sources set up before it. On Android, a backup made before 0.22.0 will not work for playlist files (.m3u and so on); so you need to add these manually.
 
 ### Automatic backups
 
