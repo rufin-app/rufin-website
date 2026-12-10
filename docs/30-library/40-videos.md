@@ -6,7 +6,9 @@ A file with a moving picture and sound is a video track. A track can also have a
 that plays in its place, while the track keeps its tags, lyrics, plays and ratings.
 
 - **Local folders, Android folders, WebDAV and SMB:** videos in a folder Rufin scans.
-- **Jellyfin and Emby:** videos in a library of the **Music Videos** type.
+- **Jellyfin and Emby:** videos in a library of the **Music Videos** type. They're on no album,
+  so an artist page lists them under **Other tracks**. One the server hasn't scanned yet plays
+  as a song until it does.
 - **Plex:** a track's
   [music video extra](https://support.plex.tv/articles/205568377-adding-local-artist-and-music-videos/)
   becomes its paired video.
