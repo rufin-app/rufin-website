@@ -72,8 +72,9 @@ The Mix shortcuts reuse the mix settings you last used.
 
 | Action | Linux and Windows | macOS |
 | --- | --- | --- |
-| Gapless mode | Ctrl+Shift+G | Option+Cmd+G |
-| Crossfade mode | Ctrl+Shift+C | Option+Cmd+C |
+| Crossfade behavior: Off | Ctrl+Shift+G | Option+Cmd+G |
+| Crossfade behavior: Fixed | Ctrl+Shift+C | Option+Cmd+C |
+| Crossfade behavior: Adaptive | Ctrl+Shift+X | Option+Cmd+X |
 | Mute | M | M |
 | Volume Up | Ctrl+Up | Cmd+Up |
 | Volume Down | Ctrl+Down | Cmd+Down |

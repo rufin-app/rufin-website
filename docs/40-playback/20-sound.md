@@ -5,8 +5,34 @@ you'd change while listening are also under **Settings** in the bottom bar on de
 the full-screen player on Android. Crossfade, fades, loudness normalization, the equalizer,
 effects and speed are off during [bit-perfect playback](/docs/playback/bit-perfect).
 
-Skipping a song always cuts straight to the next one, and songs shorter than the fade plus a
-second don't crossfade.
+## Crossfade
+
+While crossfade is on, skipping to another song fades over a second, and songs shorter than
+the fade plus a second don't crossfade. Songs of one album are never cut short.
+
+**Adaptive**, under **Crossfade behavior**, fits each join to the two songs. It follows the
+autocue of [Liquidsoap](https://www.liquidsoap.info) and reads what
+[audio analysis](#audio-analysis) measured, so Rufin asks to turn analysis on:
+
+- The next song starts where the current one drops 7 LU under its own loudness, and the current
+  one fades out from there. A song that ends suddenly isn't faded.
+- An ending that would overlap for longer than **Longest crossfade** is cut short there.
+- A song begins where it first comes within 34 LU of its loudness and ends where it last was
+  within 42 LU, so a very quiet lead-in or tail isn't played.
+- A song that isn't analysed yet crossfades as **Fixed** does.
+
+## Audio analysis
+
+**Audio analysis**, under **Preferences → Playback → Audio**, measures a song's loudness, its
+tempo, its seekbar waveform and where it begins and ends, in one pass over its audio.
+
+- A song is read from its copy on this device when there is one: its file, a download, or a
+  copy the stream cache keeps. Otherwise Rufin reads it from the server at your stream quality,
+  and never over a metered network.
+- Results are kept by the audio itself, so the same audio in another source isn't measured
+  again.
+- The **Waveform seekbar** shows what analysis stored. With analysis off, or for a streamed
+  song on a metered network, the seekbar stays plain.
 
 ## Loudness
 

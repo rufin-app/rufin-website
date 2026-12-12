@@ -34,6 +34,10 @@ your server's own picks, such as Jellyfin's Instant Mix; Rufin picks the rest. A
 adds only the server's picks, fewer when the server has fewer, and picks its own only when the
 server has none. The slider shows once you've added Jellyfin, Emby, Plex or a Subsonic server.
 
+**Keep a steady tempo** goes by each song's BPM tag, or by the tempo
+[audio analysis](/docs/playback/sound#audio-analysis) measured when the file has none. Songs
+without a tempo are picked as before.
+
 Radios ask ListenBrainz for similar artists unless **External metadata lookup** is off or
 [private mode](/docs/integrations/activity#private-mode) is on. For stations, see
 [Internet radio](/docs/playback/radio).

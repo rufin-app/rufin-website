@@ -23,8 +23,10 @@ Rufin can hold:
 - Other apps aren't heard on the output. On Linux, the sound card's other outputs go quiet too;
   on Android, so do calls, notifications and alarms. Rufin lets go of the output after 10 seconds
   paused, and on Linux right away when another app asks for it while Rufin isn't playing.
-- The equalizer, effects, loudness normalization and speed are off, and crossfades play
-  gapless (when they can, see [Gaps between songs](#gaps-between-songs)).
+- The equalizer, effects, loudness normalization and speed are off. Two songs crossfade only
+  when they have the same format, and the label reads **Altered: Mixed with another track**
+  while they overlap. Any other pair plays gapless (when it can, see
+  [Gaps between songs](#gaps-between-songs)).
 - When the device has a volume control of its own, Rufin's volume moves it. Otherwise the level
   is fixed, the volume slider says **Fixed level**, and you turn it down on your amplifier or
   headphones.
