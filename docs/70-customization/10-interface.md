@@ -2,8 +2,8 @@
 
 The entries in an album, artist or track menu (the long-press sheet on Android) are set under
 **Preferences → Customization → Menus**, and on Android, what swiping a row
-does is under **Layout → Swipe on a row**. A new **Language** applies on desktop after
-restarting Rufin ([help translate](/docs/contributing#translate)).
+does is under [**Controls → Rows**](/docs/customization/controls#clicks). A new **Language**
+applies on desktop after restarting Rufin ([help translate](/docs/contributing#translate)).
 
 ## Layout
 
