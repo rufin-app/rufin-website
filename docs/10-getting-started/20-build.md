@@ -70,7 +70,9 @@ On Windows, `just build` makes an installer, and on macOS a `.dmg`, in
 `.local/artifacts/`. The first macOS build creates a local signing identity, and may ask for
 its key once: choose **Always Allow**.
 
-On Linux, you can actually **just** run `just debug` or `just debug flatpak`, which builds and also starts the debug build.
+`just run` builds the development app and starts it, and `just run headless` does the same for
+the headless executable.
+
 ## Android
 
 Android builds run on Linux or macOS. See the
