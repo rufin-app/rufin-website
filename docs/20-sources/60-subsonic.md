@@ -27,3 +27,5 @@ that way; changed tags wait for the daily read or **Resync Library**.
 Added as **Navidrome**, a server shows changes as they happen and gives Rufin MusicBrainz IDs, every credited artist,
 release types, moods, groupings, album versions and ReplayGain values, and playlist pictures
 can be changed. Added as **OpenSubsonic**, it works without these.
+
+Navidrome smart playlists are imported as regular playlists route, though Rufin offers editing their rules client-side.

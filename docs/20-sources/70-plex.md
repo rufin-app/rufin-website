@@ -7,6 +7,8 @@ Plex can't take edited lyrics, so Rufin writes them to the file through
 
 With Plex Home, each source belongs to one profile.
 
+Plex smart playlists are imported as regular playlists route, though Rufin offers editing their rules client-side.
+
 ## Server features
 
 Plex's Home sections, mixes included, show on Rufin's Home. Radios take Plex's similar tracks,

@@ -7,9 +7,7 @@ browser's platform, so a Mac browser gets the macOS keys.
 
 ## Keys
 
-Click a shortcut and press the new keys. Escape stops listening, and Backspace takes the key
-away. A key another action had moves to the new one, and Rufin says which it came from. Each
-group's **Reset** puts its keys back.
+Keyboard shortcuts can be customized. They are also supported on Android for tablets (yes, I wanted to use them).
 
 Keys without Ctrl, Cmd or Alt, such as Space, work only when you aren't typing in a field.
 

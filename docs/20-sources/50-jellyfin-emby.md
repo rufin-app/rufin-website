@@ -6,7 +6,7 @@ ratings, so Rufin keeps them.
 
 Lyrics come from the server. Jellyfin takes edited lyrics. Emby can't, so Rufin writes them to
 the file through [Local File Access](/docs/sources#local-file-access). On Jellyfin, a video's
-text subtitles show as its lyrics.
+text subtitles show as its lyrics,  Rufin converts fetched lyrics to a subtitle and uploads it as a subtitle to the server.
 
 ## Server features
 

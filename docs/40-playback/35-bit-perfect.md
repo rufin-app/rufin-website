@@ -1,13 +1,13 @@
 # Bit-perfect playback
 
-Bit-perfect playback hands each song to your DAC exactly as the file decodes. To do that, Rufin takes the output for itself. Since this will make the output device only usable by Rufin, it is not meant to be an always-on preference.
+Bit-perfect playback hands each song to your DAC exactly as the file decodes. To do that, Rufin takes the output for itself. Since this will make the output device only usable by Rufin, your device will either fall back to another output or just don't have any sound at all for other applications; therefore this is not meant to be an always-on preference.
 
 ## Turning it on
 
 Pick a device under **Audio output** (not **System default**) and turn on **Bit-perfect
 playback** beside it. The first time, Rufin checks the output: it pauses what's playing, plays a
 two-second test tone, and turns bit-perfect playback on once the tone got through. After that,
-the switch turns it on and off at once. Each output device needs this for once.
+the switch turns it on and off at once. Each output device needs this for once, though on Linux the same device can need to do this again after a while.
 
 Rufin can hold:
 
@@ -95,7 +95,7 @@ Under **Preferences → Playback → Audio → Bit-perfect playback**, each outp
 A held output gets DSF and DSDIFF songs without converting them to PCM, in one of two ways:
 
 - **As DSD,** on Linux, when the sound card offers DSD, which it does for DACs the kernel knows
-  to play it. There is nothing to set, and the label reads **Bit-perfect · DSD64**.
+  to play it. The label shows **Bit-perfect · DSD64**.
 - **As DoP,** DSD packed into 24-bit PCM samples that a DAC with DoP support unpacks. No output
   can tell Rufin whether the DAC does, and one that doesn't plays the packing as noise, so you
   turn on **DSD over PCM (DoP)** in the output's settings. It shows when the output takes 24-bit

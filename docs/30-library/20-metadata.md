@@ -12,8 +12,7 @@ at `,`, and each value is written as its own tag. Tracks from CUE sheets can't b
 - **Plex:** Rufin writes to the server, only on servers you own, and locks each field it writes.
   Album, album artists and MusicBrainz IDs can't be edited.
 - **Navidrome and OpenSubsonic:** Rufin writes the track's file through
-  [Local File Access](/docs/sources#local-file-access), and the change shows once the server
-  rescans.
+  [Local File Access](/docs/sources#local-file-access), and asks to the server to rescan.
 
 ## File formats
 

@@ -1,14 +1,14 @@
 # Sources
 
-A source is where your music comes from: folders on this device, a WebDAV or SMB share, or a
+A source is where the library comes from: folders on this device, a WebDAV or SMB share, or a
 Jellyfin, Emby, Plex, Navidrome or other Subsonic server.
 
-Browsing works while a server is out of reach. Playing still needs the server, unless the track
-is [downloaded](/docs/library/downloads) or found through [Local File Access](#local-file-access).
+Rufin indexes the whole library to its catalog either way. Therefore, browsing offline works seamlessly. Playing still needs the server, unless the track
+is [downloaded](/docs/library/downloads) or found through [Local File Access](#local-file-access). 
 
 ## What Rufin keeps
 
-Where a server can't store something, Rufin keeps it.
+Where a server can't store something, Rufin keeps it. 
 
 | | Local, WebDAV, SMB | Jellyfin | Emby | Plex | Subsonic |
 | --- | --- | --- | --- | --- | --- |
@@ -18,10 +18,10 @@ Where a server can't store something, Rufin keeps it.
 | Tag edits | The files | Server | Server | Server | Mapped files |
 | Lyrics edits | The files | Server | Mapped files | Mapped files | Mapped files |
 
+Regardless of the server, you can create a playlist that is kept by Rufin; which can hold tracks from all sources. Smart playlists route is Rufin only, Navidrome/Plex smart playlists are imported to Playlists route.
+
 "Mapped files" needs [Local File Access](#local-file-access). Changes made while the server is
-out of reach are sent once it's back. Your [listening history](/docs/integrations/activity) and
-smart playlists always stay in Rufin. **Forget Source** deletes what Rufin keeps for that
-source, favorites and ratings included.
+out of reach are sent once it's back. Your [listening history](/docs/integrations/activity) always stay in Rufin. **Forget Source** deletes what Rufin keeps for that source, favorites and ratings included.
 
 ## Keeping up with changes
 
@@ -37,7 +37,7 @@ Local, WebDAV and SMB sources keep every file Rufin can play:
   it pairs with that track.
 - **CUE sheets:** a `.cue` file splits its audio files into tracks, using `TITLE`, `PERFORMER`,
   `REM DATE`, `FILE` and `INDEX 01`. Sheets must be UTF-8 and at most 1 MB. Their tracks can't
-  have their tags edited.
+  have their tags edited since these are not separate tracks.
 - **Playlists:** M3U, M3U8, PLS and XSPF files become [playlists](/docs/library/playlists).
 - **Lyrics:** embedded in the file, or an `.lrc` or `.ttml` file beside it.
 - **Subtitles:** `.srt`, `.vtt`, `.ass` and `.ssa` files beside a video, and text subtitle

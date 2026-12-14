@@ -18,8 +18,8 @@ move Rufin to another device. To play elsewhere, change **Audio output**.
 
 ### AirPlay on a Mac
 
-Keep **Audio output** at **System default**, then pick the AirPlay speaker in Control Center
-or Sound settings. Rufin follows it, effects and crossfade included.
+Rufin delagates AirPlay to MacOS and doesn't implement anything itself. Keep **Audio output** at **System default**, then pick the AirPlay speaker in Control Center
+or Sound settings. 
 
 ### Dolby and DTS passthrough
 
@@ -35,6 +35,9 @@ format, such as HDMI to a receiver. For outputs Rufin holds, see
 Rufin casts to Google Cast and UPnP (DLNA) devices, to Plex apps once you've added a Plex
 server, and to your [Rufin Connect](/docs/devices/connect) devices. A queue cast to Plex can
 only hold songs from one Plex server and profile.
+
+Because Rufin implements casting protocols in Rust instead of using Google's SDK, Android's own output switcher doesn't list Rufin's network devices: pick them in output selector inside the app. While casting, the notification and the volume buttons control the
+speaker.
 
 Local, WebDAV and SMB songs play from this device, so it has to stay on. Server songs go
 from your server to the speaker, unless **Proxy casting through Rufin**, under **Preferences →
@@ -54,6 +57,4 @@ to **Apply** in the equalizer.
 Crossfade, speed, pitch, loudness normalization and **Audio output** are off until you're
 back on **This device**. For the equalizer, see [Sound](/docs/playback/sound#while-casting).
 
-Android's own output switcher doesn't list Rufin's network devices: pick them in Rufin's
-**Audio output**. While casting, the notification and the volume buttons control the
-speaker.
+

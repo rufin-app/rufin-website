@@ -4,9 +4,6 @@
 
 **Logs** is in the main menu, and under **Settings** on Android. 
 
-Passwords, tokens and cookies show as `<redacted>`, server addresses as `<server>`, and folder
-paths keep only their last part. Look over a log before you share it anyway.
-
 Rufin also saves its log here:
 
 | System | Log folder |
@@ -18,7 +15,7 @@ Rufin also saves its log here:
 
 ### Debug logging
 
-Set `RUST_LOG=debug` to turn on debug logging from the start and see the log in the terminal:
+You can enable debug logging from the troubleshooting menu inside the app, and that setting is saved. To do it from the terminal (i.e. if Rufin doesn't even start), set `RUST_LOG=debug` to turn on debug logging from the start and see the log in the terminal:
 
 ```sh
 flatpak run --env=RUST_LOG=debug app.rufin.rufin              # Flatpak
@@ -26,9 +23,6 @@ RUST_LOG=debug rufin                                          # other Linux pack
 RUST_LOG=debug /Applications/Rufin.app/Contents/MacOS/rufin   # macOS
 $env:RUST_LOG = "debug"; rufin                                # Windows PowerShell
 ```
-
-Any other value is read as a Rust log filter. The same log is under **Logs** and in the log
-folder.
 
 ## Backups
 
@@ -42,8 +36,7 @@ replaces the sources set up before it. On Android, a backup made before 0.22.0 w
 ### Automatic backups
 
 Automatic backups run only while Rufin is open, or soon after it next starts. Rufin keeps the 2
-newest by default and leaves exported backups alone. With **Encrypt backups**, Rufin saves the
-password so scheduled backups don't ask.
+newest by default and leaves exported backups alone. 
 
 Choose a **Backup Folder** outside Rufin's data folder to keep backups through a reset or an
 uninstall. On Android, the default folder is removed with the app.
@@ -59,11 +52,11 @@ removes your settings, playlists, favorites and history. **Clear all data** remo
 Remove Rufin the way you installed it. On Android, uninstalling removes all of Rufin's data; for flatpaks, everything is under the same `app` folder.  On other
 desktops, delete these folders to remove your settings and library:
 
-| System | Folders |
-| --- | --- |
-| Linux | `~/.config/rufin`, `~/.local/share/rufin`, `~/.cache/rufin`, `~/.local/state/rufin` |
-| macOS | `~/Library/Application Support/app.rufin.rufin`, `~/Library/Caches/app.rufin.rufin` |
-| Windows | `%APPDATA%\Rufin`, `%LOCALAPPDATA%\Rufin` |
+| System  | Folders                                                                             |
+| ------- | ----------------------------------------------------------------------------------- |
+| Linux   | `~/.config/rufin`, `~/.local/share/rufin`, `~/.cache/rufin`, `~/.local/state/rufin` |
+| macOS   | `~/Library/Application Support/app.rufin.rufin`, `~/Library/Caches/app.rufin.rufin` |
+| Windows | `%APPDATA%\Rufin`, `%LOCALAPPDATA%\Rufin`                                           |
 
 ## Get help
 
