@@ -71,7 +71,8 @@ On Windows, `just build` makes an installer, and on macOS a `.dmg`, in
 its key once: choose **Always Allow**.
 
 `just run` builds the development app and starts it, and `just run headless` does the same for
-the headless executable.
+the headless executable. On Linux, `just run flatpak` installs or updates the development
+Flatpak for your user and starts it.
 
 ## Android
 
