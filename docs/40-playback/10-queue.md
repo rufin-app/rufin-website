@@ -19,8 +19,8 @@ album or playlist again replaces its earlier entry. The queue you bring one back
 the newest entry.
 
 **On other devices** lists what each [Rufin Connect](/docs/devices/connect) device last
-played, also while that device is off. In a [room](/docs/devices/rooms), the history lists
-only this device's queues, and the one you pick plays into the room.
+played, also while that device is off. In a [room](/docs/devices/rooms), any entry you pick
+plays into the room, from the start of its song.
 
 **On servers** lists Navidrome and other Subsonic servers, which keep one queue for your
 account that other apps can read too. **Save queue to server** needs every song in the queue
