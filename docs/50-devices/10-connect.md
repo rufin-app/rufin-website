@@ -1,7 +1,7 @@
 # Rufin Connect
 
 Rufin Connect pairs your own devices into one profile, with no account or server. On
-Android, it's a tile under **Actions**. When a device joins, its own library data is
+Android, it's under **Actions**. When a device joins, its own library data is
 replaced by the profile, after Rufin asks. **Disconnect this device** leaves the profile and
 keeps this device's library.
 
@@ -21,9 +21,17 @@ Two devices that are never on together still sync through a third device, or thr
 
 ## Playback and music between devices
 
-**Continue from**, in the **Controller** menu on desktop and under **Actions** on Android, shows
-when another device played more recently. What each device last played is also in
-[Queue history](/docs/playback/queue#queue-history).
+The **Controller** menu on desktop, the **Rufin Connect** menu in the
+[web UI](/docs/devices/web-ui) and the Rufin Connect card under **Actions** on Android list the
+other devices with what each is playing or last played. **Continue here** brings a device's
+queue to this one and pauses it there, and the round button beside it plays or pauses that
+device.
+
+When another device stops, Rufin offers **Continue from** that device, once for each stop. It
+offers nothing while this device plays, casts or is in a [room](/docs/devices/rooms). Which
+device it follows, or turning the offer off, is under **Preferences → Playback → Queue → When
+Rufin starts**, described in [Queue history](/docs/playback/queue#queue-history), where what
+each device last played is listed too.
 
 Each device's local folders show on the others as a read-only source named after that
 device, while it's online and running Rufin. It plays at this device's audio quality, and

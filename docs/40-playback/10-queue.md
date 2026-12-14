@@ -24,7 +24,14 @@ plays into the room, from the start of its song.
 
 **On servers** lists Navidrome and other Subsonic servers, which keep one queue for your
 account that other apps can read too. **Save queue to server** needs every song in the queue
-to come from that server.
+to come from that server. The **Save the queue to** switches under **Preferences → Playback →
+Queue → When Rufin starts** save it there by themselves on each song change, pause and quit.
+
+**When Rufin starts** also picks the device or server whose queue Rufin offers at start, or
+restores by itself. Restored by itself, a queue loads paused, and only while you haven't
+changed this device's queue since Rufin started. A server's queue counts as newer only when its
+song differs from this device's, or its position by more than 5 seconds. With **Off**, Rufin
+neither offers nor restores a queue, and Queue history keeps every queue.
 
 ## Auto DJ and radios
 
