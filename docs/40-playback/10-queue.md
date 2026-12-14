@@ -13,7 +13,7 @@ When a server is unreachable, Rufin skips to the next song with a copy on this d
 
 ## Queue history
 
-**Queue history**, in the queue's tools, keeps the last 20 queues you replaced or cleared, each
+The **Queues** tab, beside **Up next**, keeps the last 20 queues you replaced or cleared, each
 at the song and position it stopped. A queue that never played isn't kept, and playing the same
 album or playlist again replaces its earlier entry. The queue you bring one back over becomes
 the newest entry.
