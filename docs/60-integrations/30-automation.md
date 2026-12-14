@@ -26,7 +26,7 @@ rufin play --album kind of blue
 ```
 
 A command goes to the Rufin already running on this computer for your user, with a window or
-headless. It needs no access token and works with the web UI off. It exits with 0 once Rufin
+headless; a Nightly's `rufin` reaches the Nightly. It needs no access token and works with the web UI off. It exits with 0 once Rufin
 has done it, with 1 and the reason when it couldn't or when Rufin isn't running, and with 2
 when the command is wrong. `rufin --help` lists the commands.
 
@@ -70,7 +70,7 @@ Where the command is:
   127.0.0.1:1717 when you leave out the address. It needs `RUFIN_API_TOKEN` set to the token
   clients must send.
 - **`--gtk-decoration-layout LAYOUT`:** places the window buttons for this run, in GTK's
-  format, such as `close,minimize,maximize:`.
+  format, such as `close,minimize,maximize:`; only used for development as a mockup for how controls look in different systems.
 
 `rufin --headless --help` lists the headless options.
 
@@ -101,8 +101,7 @@ Repeated wrong tokens lock an address out for a while.
 
 ## Android
 
-Turn on **Let other apps control Rufin** under **Settings → Advanced**. Until then, other apps
-can't send Rufin commands.
+Turn on **Let other apps control Rufin** under **Settings → Advanced**. 
 
 An automation app's app shortcut action then lists Rufin's playback commands, **Shuffle all**,
 what you've Saved and Home's Quick Mix entries; use it to play something specific. To send a
