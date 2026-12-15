@@ -35,29 +35,29 @@ web UI off. It exits with 0 once Rufin has done it, with 1 and the reason when i
 when Rufin isn't running, and with 2 when the command is wrong. `rufin --help` lists the
 commands. Commands came in 0.22; an older Rufin opens `play` as a file named `play`.
 
-| Command | |
-| --- | --- |
-| `play`, `pause`, `toggle`, `stop`, `next`, `previous` | `toggle` plays or pauses. |
-| `play flashback` | Replaces the queue with the first track the search finds, and prints it. |
-| `play --album kind of blue`, `play --artist nina simone` | Plays the first album or artist instead. |
-| `play --lyrics some words` | Plays the first track whose lyrics have the words. |
-| `search flashback` | Lists the tracks, albums and artists found. `--lyrics` searches lyrics and prints the lines that matched. |
-| `seek 1:30`, `seek +10`, `seek -10` | Goes to a position, or seconds forward or back. |
-| `volume 40`, `volume +5`, `volume -5` | Sets the volume in percent, or raises or lowers it. |
-| `mute on`, `shuffle off`, `auto-dj toggle` | Each takes `on`, `off` or `toggle`. |
-| `favorite on`, `favorite toggle` | The same, for the current track. |
-| `repeat off`, `repeat one`, `repeat all`, `repeat cycle` | `cycle` moves to the next mode. |
-| `sleep 30`, `sleep off` | Sets the sleep timer in minutes, or turns it off. |
-| `rate 3.5`, `rate 0` | Rates the current track from 0.5 to 5 stars. `0` removes the rating. |
-| `queue`, `queue clear` | Lists up to 100 rows around the current one, marked with `>`, or clears the queue. |
-| `jump 3` | Plays that row of the queue, numbered as `queue` lists it. |
-| `mix` | Plays a Mix with the options it was last made with. |
-| `radio` | Starts radio from the current track. |
-| `equalizer`, `equalizer classical`, `equalizer on`, `equalizer off` | Prints whether the equalizer is on and lists its presets, or switches to a preset, which turns it on. |
-| `output`, `output default` | Lists the audio outputs, or goes back to the default. `output` with a name from the list switches to that one. |
-| `lyrics` | Prints the current track's lyrics. |
-| `status` | Prints the state, position, track, volume, shuffle, repeat and Auto DJ on one line. |
-| `api GET /api` | Calls a route of the [HTTP API](#http-api). |
+| Command                                                             |                                                                                                                |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `play`, `pause`, `toggle`, `stop`, `next`, `previous`               | `toggle` plays or pauses.                                                                                      |
+| `play flashback`                                                    | Replaces the queue with the first track the search finds, and prints it.                                       |
+| `play --album another secret`, `play --artist the cure`             | Plays the first album or artist instead.                                                                       |
+| `play --lyrics some words`                                          | Plays the first track whose lyrics have the words.                                                             |
+| `search flashback`                                                  | Lists the tracks, albums and artists found. `--lyrics` searches lyrics and prints the lines that matched.      |
+| `seek 1:30`, `seek +10`, `seek -10`                                 | Goes to a position, or seconds forward or back.                                                                |
+| `volume 40`, `volume +5`, `volume -5`                               | Sets the volume in percent, or raises or lowers it.                                                            |
+| `mute on`, `shuffle off`, `auto-dj toggle`                          | Each takes `on`, `off` or `toggle`.                                                                            |
+| `favorite on`, `favorite toggle`                                    | The same, for the current track.                                                                               |
+| `repeat off`, `repeat one`, `repeat all`, `repeat cycle`            | `cycle` moves to the next mode.                                                                                |
+| `sleep 30`, `sleep off`                                             | Sets the sleep timer in minutes, or turns it off.                                                              |
+| `rate 3.5`, `rate 0`                                                | Rates the current track from 0.5 to 5 stars. `0` removes the rating.                                           |
+| `queue`, `queue clear`                                              | Lists up to 100 rows around the current one, marked with `>`, or clears the queue.                             |
+| `jump 3`                                                            | Plays that row of the queue, numbered as `queue` lists it.                                                     |
+| `mix`                                                               | Plays a Mix with the options it was last made with.                                                            |
+| `radio`                                                             | Starts radio from the current track.                                                                           |
+| `equalizer`, `equalizer classical`, `equalizer on`, `equalizer off` | Prints whether the equalizer is on and lists its presets, or switches to a preset, which turns it on.          |
+| `output`, `output default`                                          | Lists the audio outputs, or goes back to the default. `output` with a name from the list switches to that one. |
+| `lyrics`                                                            | Prints the current track's lyrics.                                                                             |
+| `status`                                                            | Prints the state, position, track, volume, shuffle, repeat and Auto DJ on one line.                            |
+| `api GET /api`                                                      | Calls a route of the [HTTP API](#http-api).                                                                    |
 
 Presets and outputs are named as the lists print them, in any case. `status`, `queue` and
 `search` take `--json` for the API's answer. A file named like a command opens as `./NAME`.
