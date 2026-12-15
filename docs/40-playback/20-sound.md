@@ -8,7 +8,9 @@ effects and speed are off during [bit-perfect playback](/docs/playback/bit-perfe
 ## Crossfade
 
 While crossfade is on, skipping to another song fades over a second, and songs shorter than
-the fade plus a second don't crossfade. Songs of one album are never cut short.
+the fade plus a second don't crossfade. Songs of one album are never cut short. Two songs
+crossfade only when they have the same sample rate and channels; any other pair plays one
+after the other, each in its own format.
 
 **Adaptive**, under **Crossfade behavior**, fits each join to the two songs. It follows the
 autocue of [Liquidsoap](https://www.liquidsoap.info) and reads what
@@ -53,7 +55,8 @@ Ogg Vorbis and Opus files can hold. Tracks from CUE sheets are skipped.
 ## Equalizer
 
 **Automatic headroom** (**Automatic preamp** on Android) lowers the preamp by your curve's
-largest boost, so the equalizer doesn't clip. With **Use for this output**, the output keeps
+largest boost, so the equalizer doesn't clip. What still goes past full scale after the
+volume, with a manual preamp for one, is limited instead of clipped. With **Use for this output**, the output keeps
 its own equalizer and effects; presets stay shared.
 
 **Bass** and **Treble** are ±12 dB shelves at 100 Hz and 10 kHz. **Crossfeed** is bs2b at its
