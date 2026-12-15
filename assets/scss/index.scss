@@ -223,6 +223,10 @@ $text: #eeeeee;
 			justify-content: center;
 		}
 
+		a {
+			display: flex;
+		}
+
 		img {
 			height: clamp(30px, 9vw, 40px);
 			width: auto;
