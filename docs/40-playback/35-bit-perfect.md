@@ -7,7 +7,7 @@ Bit-perfect playback hands each song to your DAC exactly as the file decodes. To
 Pick a device under **Audio output** (not **System default**) and turn on **Bit-perfect
 playback** beside it. The first time, Rufin checks the output: it pauses what's playing, plays a
 two-second test tone, and turns bit-perfect playback on once the tone got through. After that,
-the switch turns it on and off at once. Each output device needs this for once, though on Linux the same device can need to do this again after a while.
+the switch turns it on and off at once. Each output device needs this for once, though on Linux the same device may need to do this again after a while.
 
 Rufin can hold:
 
@@ -69,16 +69,14 @@ Next to the switch, Rufin says what reaches the output for the song that's playi
 Rufin compares what each song decodes to with what it hands the output, then checks with the
 system that the output really runs that way. How deep that check reaches depends on the system:
 
-| System | How Rufin holds the output | What Rufin reads back | How much **Bit-perfect** promises |
-| --- | --- | --- | --- |
-| Linux | Asks PipeWire or PulseAudio to step aside, then opens the sound card directly | The rate and format the kernel set on the hardware | As much as you trust Linux kernel's sound driver, high. |
-| Windows | Exclusive mode | That the output is Rufin's alone, not what the hardware runs at | High: Windows' mixer is out of the way, but a driver could still convert without saying. |
-| macOS | Hog mode, setting the device's rate and bit depth for each song | That it's Rufin's alone, and the rate and format the device runs at | High for up to 24 bits: Core Audio takes floating point from apps, which holds 24-bit samples exactly. |
-| Android | Its own USB audio driver; Android's mixer never sees the audio | The rate, where the device reports it | As high as it gets: Rufin itself fills the packets the device receives. |
+| System  | How is the output held                                                        | What is read to verify                                              | How much you can trust the **Bit-perfect** label                                                      |
+| ------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Linux   | Asks PipeWire or PulseAudio to step aside, then opens the sound card directly | The rate and format the kernel set on the hardware                  | As much as you trust the Linux kernel driver code, by far the highest in this list                    |
+| Windows | Exclusive mode                                                                | That the output is Rufin's alone, not what the hardware runs at     | High: Windows' mixer is out of the way, but a driver could still convert without saying anything      |
+| macOS   | Hog mode, setting the device's rate and bit depth for each song               | That it's Rufin's alone, and the rate and format the device runs at | High for up to 24 bits: Core Audio takes floating point from apps, which holds 24-bit samples exactly |
+| Android | Its own USB audio driver; Android's mixer never sees the audio                | The rate, where the device reports it                               | As high as it goes: Rufin itself fills the packets the device receives                                |
 
-On every system the label stops at the output's plug. What the DAC or receiver does inside, such
-as its own volume, filters or upsampling, nobody gets to see.
-
+For every system this can't go further than output plug. We have no idea about what the DAC or receiver does inside, its own volume, filters or upsampling.
 ## Output settings
 
 Under **Preferences → Playback → Audio → Bit-perfect playback**, each output Rufin can hold has:
