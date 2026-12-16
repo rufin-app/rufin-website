@@ -204,15 +204,13 @@ xattr -dr com.apple.quarantine "/Applications/Rufin.Nightly.app"</code></pre>
 				<article class="card card-featured">
 					<h3>Headless with the web UI</h3>
 					<p>
-						Run Rufin headless with the web UI on port 1717 to control it or play music in your
-						browser. Works with Docker or Podman on amd64 and arm64.
+						Run Rufin headless with the web UI on port 1717 to play music on the host, or the browser itself. Works with Docker or Podman on amd64 and arm64.
 					</p>
 					<pre><code>docker run -d --name rufin --network host \
   -v rufin:/data -v /path/to/music:/music:ro \
   ghcr.io/rufin-app/rufin</code></pre>
 					<p class="note">
 						Works with Podman too (replace <code>docker</code> with <code>podman</code>; add <code>:z</code> on SELinux hosts).
-						Open port 1717 in a browser — the first browser signs in without a token.
 					</p>
 					<a class="button button-secondary" href="/docs/devices/web-ui#container">Container options</a>
 				</article>
