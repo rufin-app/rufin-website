@@ -13,7 +13,7 @@
 		<header class="page-header">
 			<h1>Download Rufin</h1>
 			<p>
-				Available for Linux, Windows, macOS and Android.
+				Available for Linux, Windows, macOS and Android, and as a container.
 				Pick your platform below.
 			</p>
 		</header>
@@ -24,6 +24,7 @@
 			<button role="tab" id="tab-windows" aria-controls="panel-windows" data-platform="windows">Windows</button>
 			<button role="tab" id="tab-macos" aria-controls="panel-macos" data-platform="macos">macOS</button>
 			<button role="tab" id="tab-android" aria-controls="panel-android" data-platform="android">Android</button>
+			<button role="tab" id="tab-container" aria-controls="panel-container" data-platform="container">Container</button>
 			<button role="tab" id="tab-source" aria-controls="panel-source" data-platform="source">Source</button>
 		</div>
 
@@ -194,6 +195,35 @@ xattr -dr com.apple.quarantine "/Applications/Rufin.Nightly.app"</code></pre>
 					<p>Open the button below on your phone, or add the repository URL in Obtainium yourself.</p>
 					<a class="button button-secondary" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22app.rufin.rufin.Nightly%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Frufin-app%2Frufin-nightly%22%2C%22author%22%3A%22screwy%22%2C%22name%22%3A%22Rufin%20%28Nightly%29%22%7D">Get Nightly on Obtainium</a>
 					<pre><code>https://github.com/rufin-app/rufin-nightly</code></pre>
+				</article>
+			</section>
+
+			<!-- ================= Container ================= -->
+			<section class="platform" id="panel-container" role="tabpanel" aria-labelledby="tab-container">
+				<h2 class="platform-title">Container</h2>
+				<article class="card card-featured">
+					<h3>Headless with the web UI</h3>
+					<p>
+						Run Rufin headless with the web UI on port 1717 to control it or play music in your
+						browser. Works with Docker or Podman on amd64 and arm64.
+					</p>
+					<pre><code>docker run -d --name rufin --network host \
+  -v rufin:/data -v /path/to/music:/music:ro \
+  ghcr.io/rufin-app/rufin</code></pre>
+					<p class="note">
+						Works with Podman too (replace <code>docker</code> with <code>podman</code>; add <code>:z</code> on SELinux hosts).
+						Open port 1717 in a browser — the first browser signs in without a token.
+					</p>
+					<a class="button button-secondary" href="/docs/devices/web-ui#container">Container options</a>
+				</article>
+				<article class="card card-nightly">
+					<h3>Nightly <span class="unstable">(Unstable)</span></h3>
+					<p class="note">
+						Built from <code>master</code> every day using the <code>unstable</code> tag.
+					</p>
+					<pre><code>docker run -d --name rufin --network host \
+  -v rufin:/data -v /path/to/music:/music:ro \
+  ghcr.io/rufin-app/rufin:unstable</code></pre>
 				</article>
 			</section>
 

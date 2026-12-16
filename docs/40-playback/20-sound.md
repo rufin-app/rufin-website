@@ -78,5 +78,7 @@ supported.
 Crossfade, loudness normalization, speed and pitch are off while you cast. On Google Cast and
 UPnP devices, Rufin applies the equalizer and sends the result as MP3 or FLAC, picked next to
 **Apply** at the bottom of the equalizer (**Encoding** on Android). Changes wait until you press
-**Apply**. On Plex and Rufin Connect devices, the receiver controls the sound. See
-[Output & casting](/docs/playback/output).
+**Apply**. On Plex and Rufin Connect devices, the receiver controls the sound. In a
+[browser](/docs/devices/web-ui#playing-in-the-browser) and on a renderer that plays
+[through Rufin](/docs/playback/output#play-through-rufin), everything here works as on **This
+device**.

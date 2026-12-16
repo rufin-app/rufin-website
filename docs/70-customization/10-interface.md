@@ -3,7 +3,9 @@
 The entries in an album, artist or track menu (the long-press sheet on Android) are set under
 **Preferences → Customization → Menus**, and on Android, what swiping a row
 does is under [**Controls → Rows**](/docs/customization/controls#clicks). A new **Language**
-applies on desktop after restarting Rufin ([help translate](/docs/contributing#translate)).
+applies on desktop after restarting Rufin ([help translate](/docs/contributing#translate)). The
+[web UI](/docs/devices/web-ui) uses the same language, or the browser's language when set to
+follow the system.
 
 ## Layout
 

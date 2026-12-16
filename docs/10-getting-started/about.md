@@ -19,6 +19,8 @@ The [download page](https://rufin.app/download) lists every package with its com
 - **macOS:** `brew install --cask screwys/tap/rufin`, or the `.dmg` on the latest release.
 - **Android:** 7.0 or newer, from [F-Droid](https://f-droid.org/packages/app.rufin.rufin/), or
   from [Obtainium](https://obtainium.imranr.dev/) with `https://github.com/rufin-app/rufin`.
+- **Container:** `ghcr.io/rufin-app/rufin` (Docker or Podman, amd64 and arm64), headless Rufin
+  with the web UI. See [Container](/docs/devices/web-ui#container).
 
 To build Rufin yourself, see [Build from source](/docs/getting-started/build).
 

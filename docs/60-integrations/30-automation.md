@@ -74,9 +74,9 @@ Where the command is:
 
 - **`--headless`:** runs without a window. It must come first. See
   [Web UI & headless](/docs/devices/web-ui).
-- **`--listen [ADDRESS:PORT]`:** with `--headless`, serves the web UI and the API, on
-  127.0.0.1:1717 when you leave out the address. It needs `RUFIN_API_TOKEN` set to the token
-  clients must send.
+- **`--listen [ADDRESS:PORT]`:** with `--headless`, serves the web UI and HTTP API (defaults
+  to `127.0.0.1:1717`). Clients sign in with the profile's access token (created and printed on
+  startup) or `RUFIN_API_TOKEN` if set.
 - **`--gtk-decoration-layout LAYOUT`:** places the window buttons for this run, in GTK's
   format, such as `close,minimize,maximize:`; only used for development as a mockup for how controls look in different systems.
 
@@ -85,8 +85,9 @@ Where the command is:
 ## HTTP API
 
 The API is served with the [web UI](/docs/devices/web-ui), from the device running Rufin. Send
-the access token from **Preferences → Controller**, or `RUFIN_API_TOKEN` when headless, as a
-Bearer token. `GET /api` lists every route with an example payload.
+the access token from **Preferences → Controller** (or the token headless Rufin prints or reads
+from `RUFIN_API_TOKEN`) as a Bearer token. `GET /api` lists every route with an example
+payload.
 
 ```sh
 curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:1717/api/playback
