@@ -83,9 +83,9 @@ browsers sign in with Quick Connect or the access token shown in `docker logs ru
   `/path/to/music:/music:ro,z`), or use `--security-opt label=disable` for drives shared with
   other services.
 
-### As a systemd service (Podman)
+### As a service
 
-With rootless Podman, you can also run Rufin as a systemd user service using a quadlet at
+You can also run Rufin as a service, for example as a rootless Podman quadlet. Create
 `~/.config/containers/systemd/rufin.container` (other init systems like dinit can be set up
 similarly):
 
