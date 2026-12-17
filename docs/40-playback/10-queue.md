@@ -3,7 +3,9 @@
 ## Streaming
 
 **Stream quality**, under **Preferences → Playback → Queue**, applies to Jellyfin, Emby, Plex,
-Subsonic and Rufin Connect devices. A song already within it plays as it is.
+Subsonic and Rufin Connect devices. A song already within it plays as it is. The rest is
+transcoded by the server, or for a Rufin Connect device by that device. While a song plays, its
+**Details** show **Transcoded** under **Playing stream**.
 
 **Cache streamed tracks** keeps up to 2 GB of streamed songs: the coming ones are fetched before
 they play, and one streamed at its original quality is kept as it plays. It skips a server

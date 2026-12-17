@@ -34,7 +34,8 @@ Rufin starts**, described in [Queue history](/docs/playback/queue#queue-history)
 each device last played is listed too.
 
 Each device's local folders show on the others as a read-only source named after that
-device, while it's online and running Rufin. It plays at this device's audio quality, and
+device, while it's online and running Rufin. It plays at this device's audio quality,
+transcoded by the device that has the files, and
 downloads from it are Opus at 128 kbps unless you change that source's download quality.
 It doesn't play through the public relays, only on a direct connection or through your own
 relay.

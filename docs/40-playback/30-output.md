@@ -67,8 +67,8 @@ renderer.
 
 Google Cast devices play MP3, FLAC, AAC, Ogg Vorbis, Opus, WAV and WebM as they are, and UPnP
 devices the formats they report. Other formats, CUE sheet tracks, and songs played with the
-equalizer, effects or visualizer on arrive as MP3, or as 24-bit FLAC when that's picked next
-to **Apply** in the equalizer.
+equalizer, effects or visualizer on are transcoded by Rufin to MP3, or to 24-bit FLAC when
+that's picked next to **Apply** in the equalizer.
 
 ### While casting
 
