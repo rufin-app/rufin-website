@@ -1,6 +1,6 @@
 # Bit-perfect playback
 
-Bit-perfect playback hands each song to your DAC exactly as the file decodes. To do that, Rufin takes the output for itself. Since this will make the output device only usable by Rufin, your device will either fall back to another output or just don't have any sound at all for other applications; therefore this is not meant to be an always-on preference.
+Bit-perfect playback hands each song to your DAC exactly as it decodes, and [the label](#the-label) beside the switch says when a song can't arrive that way. To do that, Rufin takes the output for itself. Since this will make the output device only usable by Rufin, your device will either fall back to another output or just don't have any sound at all for other applications; therefore this is not meant to be an always-on preference.
 
 ## Turning it on
 
