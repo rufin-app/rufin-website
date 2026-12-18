@@ -29,6 +29,7 @@ Rufin can hold:
   when they have the same format, and the label reads **Altered: Mixed with another track**
   while they overlap. Any other pair plays gapless (when it can, see
   [Gaps between songs](#gaps-between-songs)).
+- A seek starts with a short silence, then plays from exactly where you asked.
 - When the device has a volume control of its own, Rufin's volume moves it, down from the level
   your system had it at when Rufin took it: at full volume Rufin plays as loud as your system did,
   never louder. If it plays silently, turn bit-perfect off and raise the device's volume on your
@@ -59,7 +60,9 @@ Next to the switch, Rufin says what reaches the output for the song that's playi
   and so does DSD that arrives as DSD or as DoP.
 - **Exclusive:** Rufin has the output to itself, but the song decodes to floating point, as most
   lossy formats do, and integer hardware can't take that unchanged, though it still gets the exclusive play path.
-  DSD that Rufin has to convert reads this way too.
+  DSD that Rufin has to convert reads this way too. A song that decodes to floating point and
+  goes past full scale plays just low enough for its peak to fit once Rufin knows the peak, and
+  until then what goes over is limited instead of clipped.
 - **Altered**, followed by what changed: **Resampled** when the output doesn't take the song's
   rate or you left that rate out, **Mixed** to fewer channels, or **Shortened** to fewer bits.
   Rufin also gives a toast for it once per output and change.
