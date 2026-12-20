@@ -30,10 +30,24 @@ ListenBrainz, connect that account in only one place, or each play counts twice.
 
 Discord Rich Presence needs the Discord desktop app on the same computer.
 
+## Now playing files
+
+**Preferences → Integrations → Now playing files** keeps what plays in text files and a cover
+image in a folder you pick, for streaming software such as OBS to show. The folder is on the
+computer that runs Rufin, also when you set it from the [web UI](/docs/devices/web-ui), and the
+settings stay on that device.
+
+- The files are written again when the track changes. Pausing keeps them; stopping empties the
+  text files and removes the cover.
+- The cover is a PNG, at most 512 pixels on its shorter side, whatever its file name says. A
+  track without a cover removes it.
+- For a radio station, the files show the song it announces, with the station as the album.
+
 ## Private mode
 
 Private mode stays on across restarts. It stops scrobbling, reports to your servers, Discord,
 online lookups of artwork, tags and lyrics, radio station search and update checks. Plays
 still go into your history, but are never sent later. Streaming, syncing favorites and
-ratings, casting and [Rufin Connect](/docs/devices/connect) keep working.
+ratings, casting, [now playing files](#now-playing-files) and
+[Rufin Connect](/docs/devices/connect) keep working.
 [Offline](/docs/library/downloads#offline) instead stops all of it and sends plays later.
