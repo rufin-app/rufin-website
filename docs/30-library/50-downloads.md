@@ -16,8 +16,8 @@ device. A song from a web address is kept as it is.
 **Offline** in the source menu, or in the source list at the top of the sidebar on Android,
 sends nothing: no requests to your servers, online lookups, scrobbles, update checks,
 [Rufin Connect](/docs/devices/connect), rooms, casting or downloads. Pages show only what
-plays on this device: downloads, Local sources and servers with
-[Local File Access](/docs/sources#local-file-access). Plays, favorites and ratings wait and
+plays on this device: downloads, Local sources and servers whose
+[Local File Access](/docs/sources#local-file-access) folders are there. Plays, favorites and ratings wait and
 are sent once you turn it off. Playlist and tag edits on a server fail until then.
 
 **Preferences → General → When the server doesn’t answer** narrows pages the same way while

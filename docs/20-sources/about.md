@@ -56,9 +56,16 @@ for albums and artists.
 When a server's music files are also on this device, on the same disk or a mounted share,
 tracks play from disk, and tag and lyrics edits the server can't take are written to the files.
 
-It's in the server's settings under **Preferences → Library**, at **Local File Access → Local
-File Mapping** (**Local File Mapping** on Android). Rufin swaps the **Server Prefix** of each server path for the **Local
-music folder** plus the **Local Prefix**. Left empty, Rufin works out the server prefix itself.
+It's in the server's settings under **Preferences → Library**, at **Local File Access**
+(**Local File Mapping** on Android). Each folder you add there holds the files under one
+**Server Folder**, which Rufin fills in from the files it finds; typing one suggests the
+server's library folders. A server whose libraries sit in different places gets a folder for
+each. A track takes the folder with the closest server folder, so a folder inside another can
+be somewhere else on this device.
+
+A folder that is gone, empty or not answering, such as a share that isn't mounted, streams its
+tracks instead, and offline pages leave that server out. Rufin looks again when it starts, when
+the network changes and when you come back to the app.
 
 A mapped file plays only when its size matches what the server reports, so a different file
 under the same name streams instead.
