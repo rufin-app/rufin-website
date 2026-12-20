@@ -36,3 +36,4 @@ Private mode stays on across restarts. It stops scrobbling, reports to your serv
 online lookups of artwork, tags and lyrics, radio station search and update checks. Plays
 still go into your history, but are never sent later. Streaming, syncing favorites and
 ratings, casting and [Rufin Connect](/docs/devices/connect) keep working.
+[Offline](/docs/library/downloads#offline) instead stops all of it and sends plays later.
