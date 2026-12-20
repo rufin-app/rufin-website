@@ -9,9 +9,10 @@ Rufin takes the first of these that has lyrics:
 2. **The track's tags:** `LYRICS`, `UNSYNCEDLYRICS`, `SYNCEDLYRICS` or `UNSYNCED LYRICS`,
    ID3v2 `USLT` and `SYLT` frames, or MP4 `©lyr`. LRC or TTML text there keeps its timing, and
    timed lyrics win over plain ones in another tag. `SYLT` is read when timed in milliseconds.
-3. **The server:** Jellyfin, Emby, Plex and Subsonic. OpenSubsonic servers can also send word
+3. **The server:** Jellyfin, Emby, Plex and Subsonic, and music services that
+   [plugins](/docs/integrations/plugins) add. OpenSubsonic servers can also send word
    timing, singers and translations.
-4. **Online:** LRCLIB, NetEase, Genius and SimpMusic.
+4. **Online:** LRCLIB, and the providers [plugins](/docs/integrations/plugins) add.
 
 **Prefer server lyrics** asks the server before the online services. With **Karaoke mode** on,
 lyrics with word timing win over earlier ones without. The providers are under
