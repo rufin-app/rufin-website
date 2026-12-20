@@ -43,10 +43,9 @@ deletes its settings, its sign-in and what it kept.
 
 A plugin is a folder with a `plugin.toml` and a `main.luau`. Add that folder as a source to try
 it; Rufin reloads it whenever its files change.
-[`plugin-examples`](https://github.com/rufin-app/rufin/tree/master/plugin-examples) holds plugins
-that use every part of the plugin API, with every `plugin.toml` key explained, to start from.
-[`rufin.d.luau`](https://github.com/rufin-app/rufin/blob/master/rufin.d.luau) gives your editor
-every call a script can make.
+[`plugin.toml`](https://github.com/rufin-app/rufin-plugins#plugintoml) is described in the plugin
+repository, and [`rufin.d.luau`](https://github.com/rufin-app/rufin/blob/master/rufin.d.luau)
+gives your editor every call a script can make.
 
 To list it in Rufin's plugin repository, commit and push it, then either open the PR manually, or **Submit** on its page inside the app (it also runs checks).
 It opens the repository with your plugin's entry written, for the commit its folder has
