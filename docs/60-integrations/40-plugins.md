@@ -43,7 +43,7 @@ deletes its settings, its sign-in and what it kept.
 
 A plugin is a folder with a `plugin.toml` and a `main.luau`. Add that folder as a source to try
 it; Rufin reloads it whenever its files change.
-[`plugin.toml`](https://github.com/rufin-app/plugins#plugintoml) is described in the plugin
+[`plugin.toml`](https://github.com/rufin-app/rufin-plugins#plugintoml) is described in the plugin
 repository, and [`rufin.d.luau`](https://github.com/rufin-app/rufin/blob/master/rufin.d.luau)
 gives your editor every call a script can make.
 
